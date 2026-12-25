@@ -1,0 +1,6 @@
+# Bỏ qua thư mục sách PDF dung lượng lớn và file nén khi đẩy lên GitHub
+SGK tin6789/
+*.pdf
+*.zip
+.DS_Store
+Thumbs.db
