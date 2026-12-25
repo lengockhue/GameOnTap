@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Tin Với Thầy Khuê — GameOnTap Ôn Tập Tương Tác</title>
+  <meta name="description" content="Cổng trò chơi ôn tập và học tương tác do Thầy Lê Ngọc Khuê - Trường TH&THCS Thuận Quý xây dựng: Tin học 1-12, GDCD, Toán, KHTN, Sử Địa, Tiếng Anh, Ngữ văn, Vòng quay gọi tên, Kéo co, Kahoot, Rung Chuông Vàng!" />
+  <meta property="og:title" content="Học Tin Với Thầy Khuê — GameOnTap Ôn Tập Tương Tác" />
+  <meta property="og:description" content="Kho trò chơi ôn tập tương tác sinh động cho học sinh: Vòng quay gọi tên, Kéo co, Kahoot, Rung Chuông Vàng, Đua xe và đầy đủ Tin học lớp 1–12." />
+  <meta property="og:image" content="assets/logo-thuan-quy.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-thuan-quy.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fireworks / Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating School Logo Badge (Bouncing) -->
+  <div class="hot-float" id="hot-float">
+    <button class="hot-close" id="btn-close-hot" type="button" aria-label="Ẩn logo">✕</button>
+    <button class="hot-circle school-logo-btn" id="btn-open-hot" type="button" title="Trường TH&amp;THCS Thuận Quý">
+      <img src="assets/logo-thuan-quy.jpg" alt="Logo Trường TH&amp;THCS Thuận Quý" class="school-logo-img" />
+    </button>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btn-go-home" type="button" title="Về trang chủ">
+        <span class="brand-icon-circle">🎓</span>
+        <span class="khue-rainbow-banner" aria-label="Học Tin Với Thầy Khuê">
+          <span class="khue-heart">❤️</span>
+          <span class="kl" style="color:#65e300">H</span><span class="kl" style="color:#f5d000">Ọ</span><span class="kl" style="color:#ffb300">C</span>
+          <span class="kl-sp"></span>
+          <span class="kl" style="color:#ff5722">T</span><span class="kl" style="color:#f43f5e">I</span><span class="kl" style="color:#db2777">N</span>
+          <span class="kl-sp"></span>
+          <span class="kl" style="color:#9333ea">V</span><span class="kl" style="color:#6d28d9">Ớ</span><span class="kl" style="color:#4c1d95">I</span>
+          <span class="kl-sp"></span>
+          <span class="kl" style="color:#1d4ed8">T</span><span class="kl" style="color:#0f766e">H</span><span class="kl" style="color:#16a34a">Ầ</span><span class="kl" style="color:#65e300">Y</span>
+          <span class="kl-sp"></span>
+          <span class="kl" style="color:#f59e0b">K</span><span class="kl" style="color:#f97316">H</span><span class="kl" style="color:#ea580c">U</span><span class="kl" style="color:#ef4444">Ê</span>
+          <span class="khue-check">✔</span>
+        </span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GameOnTap</span>
+          <span class="brand-sub">Kho game ôn tập tương tác</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="icon-pill teacher-pill" id="btn-teacher-config" type="button" title="Giáo viên chọn môn học & bộ câu hỏi cho từng trò chơi">
+          <span>👨‍🏫</span>
+          <span id="teacher-pill-label">GV: Tất cả môn</span>
+        </button>
+        <div class="stat-pill" id="stat-stars" title="Tổng điểm tích lũy">
+          <span>⭐</span>
+          <strong id="total-points-display">0</strong>
+          <span class="stat-label">điểm</span>
+        </div>
+        <button class="icon-pill" id="btn-achievements" type="button" title="Bảng thành tích">
+          <span>🏆</span>
+          <span class="hide-sm">Thành tích</span>
+        </button>
+        <button class="icon-pill active" id="btn-sound-toggle" type="button" title="Bật/Tắt âm thanh">
+          <span id="sound-icon">🔊</span>
+          <span class="hide-sm" id="sound-label">Âm thanh</span>
+        </button>
+        <div class="theme-switcher" id="theme-switcher">
+          <button class="icon-pill theme-trigger" id="btn-theme-toggle" type="button" title="Đổi giao diện nền website" aria-haspopup="true" aria-expanded="false">
+            <span>🎨</span>
+            <span id="theme-active-emoji">🌈</span>
+          </button>
+          <div class="theme-menu hidden" id="theme-menu" role="menu">
+            <div class="theme-menu-header">Giao diện chính</div>
+            <button type="button" class="theme-opt" data-theme="rainbow">
+              <span class="theme-swatch sw-rainbow"></span>
+              <span class="theme-opt-label">🌈 Cầu vồng</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="garden">
+              <span class="theme-swatch sw-garden"></span>
+              <span class="theme-opt-label">🌿 Vườn trường xanh</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="sunny">
+              <span class="theme-swatch sw-sunny"></span>
+              <span class="theme-opt-label">☀️ Nắng sân trường</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="tech">
+              <span class="theme-swatch sw-tech"></span>
+              <span class="theme-opt-label">💻 Số hóa Pro</span>
+              <span class="theme-check">✓</span>
+            </button>
+            <button type="button" class="theme-opt" data-theme="dark">
+              <span class="theme-swatch sw-dark"></span>
+              <span class="theme-opt-label">🌙 Dark Mode</span>
+              <span class="theme-check">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="main-container" id="app-root">
+    <!-- ==================== VIEW 1: HOMEPAGE (5-COL TILE GRID) ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-compact">
+        <h1 class="hero-title-main">Các Trò Chơi Ôn Tập Tương Tác</h1>
+        <p class="hero-subtitle-main">
+          Khám phá các trò chơi học tập hiện đại giúp học sinh ôn tập hứng thú và nâng cao kết quả mỗi ngày
+        </p>
+
+        <!-- Compact Filter & Search Bar -->
+        <div class="filter-bar">
+          <div class="filter-pills" id="subject-filters" role="tablist" aria-label="Lọc theo nhóm trò chơi">
+            <!-- Populated by JS -->
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Tìm trò chơi hoặc môn học..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Card Pastel Arena Showcase Row (Kahoot, Mini Canva, Arena Kéo Co, Chuông Vàng, Arena Đua Xe) -->
+      <div class="arena-strip" id="arena-strip">
+        <button type="button" class="arena-card arena-kahoot" data-arena-mode="kahoot">
+          <div class="arena-logo-pill kahoot-pill">
+            <span class="kahoot-word">Kahoot!</span>
+            <span class="kahoot-go">GO</span>
+          </div>
+          <div class="arena-title">GAMES KAHOOT!</div>
+          <div class="arena-sub">TRẢ LỜI CÂU HỎI</div>
+        </button>
+
+        <button type="button" class="arena-card arena-canva" data-arena-mode="canva">
+          <div class="arena-logo-sq canva-sq">Canva</div>
+          <div class="arena-title">MINI CANVA</div>
+          <div class="arena-sub">TRẢ LỜI CÂU HỎI</div>
+        </button>
+
+        <button type="button" class="arena-card arena-keoco" data-arena-mode="tug">
+          <div class="arena-logo-sq white-sq pink-ic">👥</div>
+          <div class="arena-title">ARENA KÉO CO</div>
+          <div class="arena-sub">TRÒ CHƠI DÂN GIAN</div>
+        </button>
+
+        <button type="button" class="arena-card arena-chuong" data-arena-mode="chuongvang">
+          <div class="arena-logo-sq white-sq green-ic">🔔</div>
+          <div class="arena-title">CHUÔNG VÀNG</div>
+          <div class="arena-sub">ĐẤU TRÍ ĐỈNH CAO</div>
+        </button>
+
+        <button type="button" class="arena-card arena-duaxe" data-arena-mode="duaxe">
+          <div class="arena-logo-sq white-sq red-ic">🎮</div>
+          <div class="arena-title">ARENA ĐUA XE</div>
+          <div class="arena-sub">TỐC ĐỘ KHÔNG GIỚI HẠN</div>
+        </button>
+      </div>
+
+      <!-- 5-Column Bento Tile Grid -->
+      <div class="tiles-grid" id="games-grid">
+        <!-- Game tiles rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GAME INTRO (LIKE FIRST SCREENSHOT) ==================== -->
+    <section id="view-intro" class="view">
+      <div class="back-row">
+        <button class="btn-back" id="btn-intro-back" type="button">
+          ← Quay lại danh sách trò chơi
+        </button>
+      </div>
+      <div class="intro-stage" id="intro-stage">
+        <!-- Rendered dynamically for selected game -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GAMEPLAY ==================== -->
+    <section id="view-play" class="view">
+      <div class="play-header">
+        <button class="btn-back" id="btn-play-exit" type="button">
+          ← Thoát game
+        </button>
+        <div class="play-meta">
+          <span class="play-badge" id="play-game-badge">Đấu Trường GDCD 9</span>
+          <span class="play-mode-badge" id="play-mode-badge">Tất cả</span>
+        </div>
+        <div class="play-hud">
+          <div class="hud-chip hud-score">
+            <span>🎯</span>
+            <strong id="hud-score-val">0</strong>
+          </div>
+          <div class="hud-chip hud-streak" id="hud-streak-chip">
+            <span>🔥</span>
+            <strong id="hud-streak-val">0</strong>
+          </div>
+          <div class="hud-chip hud-timer hidden" id="hud-timer-chip">
+            <span>⏱️</span>
+            <strong id="hud-timer-val">00:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-info">
+          <span id="progress-label">Lượt 1 / 10</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Question / Interactive Game Stage -->
+      <div class="play-stage" id="play-stage">
+        <!-- Rendered by active game engine -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULT SCREEN ==================== -->
+    <section id="view-result" class="view">
+      <div class="result-card" id="result-card">
+        <!-- Rendered on completion -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: VÒNG QUAY GỌI TÊN HỌC SINH ==================== -->
+    <section id="view-name-wheel" class="view">
+      <div class="nw-shell">
+        <!-- Dark Top Header -->
+        <div class="nw-header">
+          <div class="nw-brand">
+            <div class="nw-logo-box">🎯</div>
+            <div>
+              <h1 class="nw-title">VÒNG QUAY MAY MẮN GỌI TÊN HỌC SINH</h1>
+              <p class="nw-sub">Tự động lưu danh sách từng lớp &amp; hỗ trợ dán / nhập từ Excel</p>
+            </div>
+          </div>
+          <div class="nw-header-actions">
+            <button type="button" class="nw-btn-guide" id="nw-btn-guide">📖 Hướng dẫn</button>
+            <button type="button" class="nw-btn-icon" id="nw-btn-sound" title="Bật/Tắt âm thanh">🔊</button>
+            <button type="button" class="nw-btn-home" id="nw-btn-home">🏠 Trang chủ</button>
+          </div>
+        </div>
+
+        <!-- Grade & Class Selector Bar -->
+        <div class="nw-class-bar">
+          <div class="nw-bar-group">
+            <span class="nw-bar-label">📚 Khối:</span>
+            <div class="nw-pills" id="nw-grade-pills"></div>
+          </div>
+          <div class="nw-bar-group">
+            <span class="nw-bar-label">Lớp:</span>
+            <div class="nw-pills" id="nw-class-pills"></div>
+          </div>
+        </div>
+
+        <!-- Main 2-Column Stage -->
+        <div class="nw-main-grid">
+          <!-- Left: Canvas Wheel -->
+          <div class="nw-panel nw-wheel-panel">
+            <div class="nw-wheel-stage">
+              <div class="nw-pointer" aria-hidden="true">▼</div>
+              <canvas id="nw-canvas" width="460" height="460"></canvas>
+            </div>
+            <div class="nw-winner-banner hidden" id="nw-winner-banner">
+              <span class="nw-winner-label">🎉 XIN CHÚC MỪNG HỌC SINH:</span>
+              <strong class="nw-winner-name" id="nw-winner-name">—</strong>
+            </div>
+            <button type="button" class="nw-spin-btn" id="nw-spin-btn">
+              ↻ QUAY NGAY!
+            </button>
+          </div>
+
+          <!-- Right: Student List Panel -->
+          <div class="nw-panel nw-list-panel">
+            <div class="nw-list-title">
+              <span>👥 DANH SÁCH QUAY (<strong id="nw-count">0</strong> HS)</span>
+            </div>
+            <div class="nw-list-actions">
+              <label class="nw-act-btn nw-act-green" for="nw-file-input">
+                📄 Nhập từ Excel/CSV
+                <input type="file" id="nw-file-input" accept=".csv,.txt" hidden />
+              </label>
+              <button type="button" class="nw-act-btn nw-act-purple" id="nw-btn-save">
+                💾 Lưu <span id="nw-save-class-label">lớp 6.1</span>
+              </button>
+              <button type="button" class="nw-act-btn nw-act-dark" id="nw-btn-reload">
+                Tải lại
+              </button>
+            </div>
+            <textarea
+              id="nw-textarea"
+              class="nw-textarea"
+              spellcheck="false"
+              placeholder="Nhập mỗi học sinh một dòng (hoặc copy cột tên từ Excel rồi dán trực tiếp vào đây)..."
+            ></textarea>
+            <div class="nw-list-footer">
+              <label class="nw-checkbox-label">
+                <input type="checkbox" id="nw-auto-remove" checked />
+                <span>Tự động loại tên đã quay (không gọi trùng)</span>
+              </label>
+              <button type="button" class="nw-btn-restore" id="nw-btn-restore">
+                🗑️ Khôi phục mẫu
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Teacher Question Bank & Per-Game Subject Modal -->
+  <div class="modal-backdrop hidden" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-header">
+        <h2 id="teacher-modal-title">👨‍🏫 Giáo Viên: Chọn Môn &amp; Bộ Câu Hỏi</h2>
+        <button class="modal-close" id="btn-close-teacher" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="teacher-tabs" role="tablist">
+        <button type="button" class="teacher-tab active" data-teacher-tab="assign">📚 Áp dụng cho từng trò chơi</button>
+        <button type="button" class="teacher-tab" data-teacher-tab="custom">✏️ Tự soạn câu hỏi (<span id="custom-q-count">0</span>)</button>
+      </div>
+
+      <div class="modal-body" id="teacher-tab-assign">
+        <div class="teacher-section">
+          <label class="teacher-label" for="global-subject-select">
+            🌐 Môn học mặc định cho các trò chơi tương tác:
+          </label>
+          <select class="teacher-select" id="global-subject-select"></select>
+          <p class="teacher-hint" id="global-subject-hint">
+            Tự động lấy câu hỏi từ môn học đã chọn cho các game Kéo Co, Dò Mìn, Chặn Zombie, Lật Mảnh Ghép, Vòng Quay...
+          </p>
+        </div>
+
+        <div class="teacher-section hidden" id="sgk-lesson-section">
+          <label class="teacher-label" for="global-lesson-select">
+            📖 Chọn Bài học theo SGK Kết Nối Tri Thức (Tin 6–7–8–9):
+          </label>
+          <select class="teacher-select" id="global-lesson-select"></select>
+          <div class="yccd-box hidden" id="yccd-preview-box">
+            <strong>🎯 Yêu cầu cần đạt (YCCĐ):</strong>
+            <span id="yccd-preview-text"></span>
+          </div>
+        </div>
+
+        <div class="teacher-section">
+          <label class="teacher-label" for="global-qcount-select">
+            🔢 Số câu hỏi mỗi lượt chơi (áp dụng cho Kéo Co, Dò Mìn, Zombie, Vòng Quay):
+          </label>
+          <select class="teacher-select" id="global-qcount-select">
+            <option value="0">Mặc định theo từng trò chơi (6 – 8 câu)</option>
+            <option value="5">5 câu hỏi</option>
+            <option value="8">8 câu hỏi</option>
+            <option value="10">10 câu hỏi</option>
+            <option value="15">15 câu hỏi</option>
+            <option value="20">20 câu hỏi</option>
+            <option value="999">Tất cả câu hỏi trong bộ đề</option>
+          </select>
+        </div>
+
+        <div class="teacher-section">
+          <div class="teacher-label">🎮 Tùy chọn môn học riêng cho từng trò chơi:</div>
+          <div class="per-game-list" id="per-game-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body hidden" id="teacher-tab-custom">
+        <!-- 1. AI Random Question Generator -->
+        <div class="teacher-card-box ai-box">
+          <div class="teacher-label">🤖 AI Tạo Câu Hỏi Ngẫu Nhiên</div>
+          <div class="ai-grid">
+            <select id="ai-subject-select" class="teacher-select"></select>
+            <select id="ai-count-select" class="teacher-select">
+              <option value="5">5 câu ngẫu nhiên</option>
+              <option value="8" selected>8 câu ngẫu nhiên</option>
+              <option value="10">10 câu ngẫu nhiên</option>
+              <option value="15">15 câu ngẫu nhiên</option>
+              <option value="20">20 câu ngẫu nhiên</option>
+            </select>
+          </div>
+          <div class="ai-row">
+            <input
+              type="text"
+              id="ai-topic-input"
+              class="teacher-input"
+              placeholder="Từ khóa chủ đề ưu tiên (vd: Python, Excel, Khoan dung... không bắt buộc)"
+            />
+            <button type="button" class="btn-ai-gen" id="btn-ai-generate">
+              ✨ AI Tạo Câu Hỏi
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Excel / Word Template Import -->
+        <div class="teacher-card-box file-box">
+          <div class="teacher-label">📎 Đính Kèm Tệp Câu Hỏi (Excel / Word)</div>
+          <p class="teacher-hint">
+            Hỗ trợ tệp <strong>Excel (.xlsx, .csv)</strong> và <strong>Word (.docx, .txt)</strong>. Tải tệp mẫu chuẩn bên dưới nếu cần:
+          </p>
+          <div class="file-actions-row">
+            <label class="btn-upload-file" for="teacher-file-upload">
+              📂 Chọn tệp Excel / Word
+              <input type="file" id="teacher-file-upload" accept=".xlsx,.xls,.csv,.docx,.txt" hidden />
+            </label>
+            <button type="button" class="btn-tpl-dl" id="btn-dl-excel-tpl">⬇️ Mẫu Excel (.csv)</button>
+            <button type="button" class="btn-tpl-dl" id="btn-dl-word-tpl">⬇️ Mẫu Word (.doc)</button>
+          </div>
+        </div>
+
+        <!-- 3. Manual Question Entry -->
+        <form class="custom-q-form" id="custom-q-form">
+          <div class="teacher-label">➕ Hoặc tự nhập từng câu hỏi trắc nghiệm:</div>
+          <input type="text" id="cq-question" class="teacher-input" placeholder="Nhập nội dung câu hỏi..." required />
+          <div class="cq-opts-grid">
+            <input type="text" id="cq-opt-0" class="teacher-input" placeholder="Đáp án A" required />
+            <input type="text" id="cq-opt-1" class="teacher-input" placeholder="Đáp án B" required />
+            <input type="text" id="cq-opt-2" class="teacher-input" placeholder="Đáp án C" required />
+            <input type="text" id="cq-opt-3" class="teacher-input" placeholder="Đáp án D" required />
+          </div>
+          <div class="cq-row">
+            <select id="cq-answer" class="teacher-select">
+              <option value="0">Đáp án đúng: A</option>
+              <option value="1">Đáp án đúng: B</option>
+              <option value="2">Đáp án đúng: C</option>
+              <option value="3">Đáp án đúng: D</option>
+            </select>
+            <input type="text" id="cq-explain" class="teacher-input" placeholder="Giải thích ngắn (không bắt buộc)" />
+          </div>
+          <button type="submit" class="btn-soft-primary" style="align-self:flex-start; padding:10px 18px;">
+            💾 Lưu câu hỏi vào bộ đề GV
+          </button>
+        </form>
+
+        <div class="teacher-section">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div class="teacher-label">📋 Danh sách câu hỏi bộ đề GV (<span id="custom-q-count-2">0</span> câu):</div>
+            <button type="button" class="custom-q-del" id="btn-clear-all-cq">🗑️ Xóa tất cả</button>
+          </div>
+          <div class="custom-q-list" id="custom-q-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-soft-danger" id="btn-reset-teacher" type="button">↺ Đặt lại mặc định</button>
+        <button class="btn-tile-start" id="btn-save-teacher" type="button" style="width:auto; padding:9px 20px; font-size:13.5px;">✅ Áp dụng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div class="modal-backdrop hidden" id="achievements-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">🏆 Bảng Thành Tích Ôn Tập</h2>
+        <button class="modal-close" id="btn-close-modal" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="achievements-body">
+        <!-- Populated by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-soft-danger" id="btn-reset-progress" type="button">🗑️ Xóa lịch sử điểm</button>
+        <button class="btn-soft-primary" id="btn-close-modal-2" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-backdrop hidden" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="fb-modal-title">💬 Gửi Phản Hồi Cho Thầy Lê Ngọc Khuê</h2>
+        <button class="modal-close" id="btn-close-fb" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <form class="modal-body" id="feedback-form">
+        <div class="teacher-section">
+          <label class="teacher-label" for="fb-name">Tên của bạn:</label>
+          <input type="text" id="fb-name" class="teacher-input" placeholder="Ví dụ: Minh Anh (Lớp 9.1)..." required />
+        </div>
+        <div class="teacher-section">
+          <label class="teacher-label" for="fb-rating">Đánh giá:</label>
+          <select id="fb-rating" class="teacher-select">
+            <option value="5">⭐⭐⭐⭐⭐ (5 sao - Tuyệt vời!)</option>
+            <option value="4">⭐⭐⭐⭐ (4 sao - Rất hay)</option>
+            <option value="3">⭐⭐⭐ (3 sao - Tốt)</option>
+          </select>
+        </div>
+        <div class="teacher-section">
+          <label class="teacher-label" for="fb-comment">Cảm nhận / Góp ý:</label>
+          <textarea id="fb-comment" class="teacher-input" rows="3" placeholder="Chia sẻ cảm nhận của bạn về các trò chơi ôn tập..." required></textarea>
+        </div>
+        <button type="submit" class="btn-tile-start" style="width:100%; padding:11px 0; font-size:14.5px;">
+          🚀 Gửi cảm nhận ngay
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lotus Pink Footer with Snowflakes (Thầy Lê Ngọc Khuê) -->
+  <footer class="site-footer">
+    <div class="footer-snow-layer" id="footer-snow-layer" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <!-- Compact Testimonial Carousel -->
+      <div class="fb-showcase">
+        <div class="fb-heading">💛 Cảm nhận từ người dùng</div>
+        <div class="fb-card">
+          <button type="button" class="fb-nav-btn" id="fb-prev" aria-label="Trước">‹</button>
+          <div class="fb-slide" id="fb-slide">
+            <!-- Populated by JS -->
+          </div>
+          <button type="button" class="fb-nav-btn" id="fb-next" aria-label="Tiếp">›</button>
+        </div>
+        <div class="fb-dots" id="fb-dots"></div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <!-- Rich Info Columns (from Thầy Khuê's footer) -->
+      <div class="footer-columns">
+        <!-- Col 1: School Logo & Brand -->
+        <div class="footer-col footer-col-brand">
+          <img src="assets/logo-thuan-quy.jpg" alt="Logo Trường TH&amp;THCS Thuận Quý" class="footer-school-logo" />
+          <div>
+            <div class="footer-brand-title">🎓 HỌC TIN VỚI THẦY KHUÊ</div>
+            <div class="footer-brand-sub">Ứng dụng hỗ trợ học tập môn Tin học và chuyển đổi số trong giáo dục</div>
+          </div>
+        </div>
+
+        <!-- Col 2: Liên kết nhanh -->
+        <div class="footer-col">
+          <div class="fcol-title">LIÊN KẾT NHANH</div>
+          <ul class="fcol-list">
+            <li><a href="#top" id="footer-go-home">🔸 Trang chủ</a></li>
+            <li><a href="#games" id="footer-go-games">🔸 Lớp học tương tác</a></li>
+            <li><a href="#ai" id="footer-go-ai">🔸 Tạo câu hỏi cùng trợ lý AI</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Hỗ trợ học tập -->
+        <div class="footer-col">
+          <div class="fcol-title">HỖ TRỢ HỌC TẬP</div>
+          <ul class="fcol-list">
+            <li>📖 Khối lớp: 1 – 12 (6, 7, 8, 9)</li>
+            <li>📄 Chương trình: KNTT</li>
+            <li>💻 Lập trình: Python, Scratch</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Liên hệ & Dịch vụ -->
+        <div class="footer-col">
+          <div class="fcol-title">LIÊN HỆ &amp; DỊCH VỤ</div>
+          <ul class="fcol-list">
+            <li>📍 Hàm Mỹ, Tuyên Quang, Lâm Đồng</li>
+            <li><a href="tel:0394290251">📞 0394.290.251</a></li>
+            <li><a href="mailto:lengockhue222@gmail.com">✉️ lengockhue222@gmail.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Thống kê truy cập -->
+        <div class="footer-stats-card">
+          <div class="fstats-title">📊 THỐNG KÊ TRUY CẬP</div>
+          <div class="fstats-row">
+            <span>👥 Đang truy cập</span>
+            <strong class="fstat-val fstat-green">1</strong>
+          </div>
+          <div class="fstats-row">
+            <span>🔥 Hôm nay</span>
+            <strong class="fstat-val fstat-blue">160</strong>
+          </div>
+          <div class="fstats-row">
+            <span>⭐ Tổng lượt xem</span>
+            <strong class="fstat-val fstat-gold" id="visit-counter">11.737</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <!-- Bottom Copyright, Services & Socials Row -->
+      <div class="footer-bottom">
+        <div class="footer-copy-group">
+          <span class="footer-copy">© 2026 Bản quyền thuộc về <strong>Thầy Khuê</strong> - Trường TH&amp;THCS Thuận Quý.</span>
+          <a href="tel:0394290251" class="footer-phone-pill">📞 0394.290.251</a>
+        </div>
+
+        <div class="footer-services">
+          <span>Lắp đặt Camera</span>
+          <span>|</span>
+          <span>Sửa chữa PC &amp; Laptop</span>
+          <span>|</span>
+          <span>Nạp mực máy in</span>
+        </div>
+
+        <div class="footer-socials">
+          <a href="#zalo" class="social-pill social-zalo" data-social="Zalo Thầy Lê Ngọc Khuê (0394.290.251)">💬 Zalo</a>
+          <a href="#tiktok" class="social-pill social-tt" data-social="TikTok Thầy Lê Ngọc Khuê">🎵 TikTok</a>
+          <a href="#facebook" class="social-pill social-fb" data-social="Facebook Thầy Lê Ngọc Khuê">📘 Facebook</a>
+          <button type="button" class="social-pill social-feedback" id="btn-open-feedback">💬 Gửi phản hồi</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sound.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/games-data.js"></script>
+  <script src="js/informatics-data.js"></script>
+  <script src="js/sgk-tin6789.js"></script>
+  <script src="js/teacher-tools.js"></script>
+  <script src="js/name-wheel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
