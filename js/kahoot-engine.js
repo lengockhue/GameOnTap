@@ -71,24 +71,23 @@ window.KahootEngine = (function () {
     }
   }
 
-  /* ==================== 1. HUB VIEW (THAM GIA / TẠO PHÒNG / TỰ LUYỆN) ==================== */
+  /* ==================== 1. HUB VIEW (CHỈ HIỆN Ô NHẬP MÃ PIN CHO HỌC SINH) ==================== */
   function renderHub(prefillPin = "") {
     stopAllTimers();
     kState.view = "hub";
     const pinVal = prefillPin || kState.pinInput || "";
 
     containerEl.innerHTML = `
-      <div class="kh-hub">
+      <div class="kh-hub kh-hub-student-only">
         <div class="kh-hub-hero">
-          <div class="kh-badge-top">⚡ GAMEONTAP ARENA • PHIÊN BẢN KAHOOT! LIVE</div>
-          <h1 class="kh-hub-title">Đấu Trường Trả Lời Nhanh Theo Nhịp</h1>
+          <div class="kh-badge-top">⚡ GAMEONTAP ARENA • KAHOOT! LIVE</div>
+          <h1 class="kh-hub-title">Tham Gia Phòng Thi Kahoot!</h1>
           <p class="kh-hub-sub">
-            Học sinh nhập Mã PIN để thi trực tiếp cùng cả lớp, hoặc Giáo viên tạo &amp; điều khiển từng câu hỏi trên máy chiếu!
+            Nhập Mã PIN 6 số trên bảng chiếu của thầy, điền tên và chọn biểu tượng để vào thi cùng cả lớp!
           </p>
         </div>
 
-        <div class="kh-hub-grid">
-          <!-- Card 1: Student Join by PIN (Like kahoot.it) -->
+        <div class="kh-student-single">
           <div class="kh-card kh-card-join">
             <div class="kh-card-head">
               <span class="kh-card-ico">🎮</span>
@@ -119,25 +118,8 @@ window.KahootEngine = (function () {
               </div>
               <button type="submit" class="kh-btn-primary" id="kh-btn-join">🚀 Tham gia ngay</button>
             </form>
-          </div>
-
-          <!-- Card 2: Teacher Create & Host Live Room -->
-          <div class="kh-card kh-card-host">
-            <div class="kh-card-head">
-              <span class="kh-card-ico">👨‍🏫</span>
-              <div>
-                <h3>Giáo Viên Tạo &amp; Mở Phòng</h3>
-                <p>Điều khiển từng câu, xem biểu đồ 4 cột &amp; Bục Vinh Quang</p>
-              </div>
-            </div>
-            <ul class="kh-feature-list">
-              <li>✅ Lấy ngay bộ câu hỏi từ <strong>SGK Tin 6–9</strong>, <strong>AI tạo</strong> hoặc <strong>Excel/Word</strong></li>
-              <li>✅ Tùy chỉnh thời gian (10s–30s), thêm/sửa câu &amp; bật <strong>Điểm x2</strong></li>
-              <li>✅ Chiếu Mã PIN 6 số + QR, thống kê đáp án &amp; xuất Excel điểm lớp</li>
-            </ul>
-            <div class="kh-host-btns">
-              <button type="button" class="kh-btn-host" id="kh-btn-open-builder">🛠️ Tạo / Chỉnh sửa &amp; Mở Phòng</button>
-              <button type="button" class="kh-btn-solo" id="kh-btn-solo">⚡ Tự luyện tập 1 mình (Không cần PIN)</button>
+            <div class="kh-student-footer-links">
+              <button type="button" class="kh-link-subtle" id="kh-btn-solo">⚡ Tự luyện tập 1 mình (không cần PIN)</button>
             </div>
           </div>
         </div>
@@ -171,11 +153,6 @@ window.KahootEngine = (function () {
         btn.disabled = false;
         btn.textContent = "🚀 Tham gia ngay";
       }
-    });
-
-    document.getElementById("kh-btn-open-builder").addEventListener("click", () => {
-      window.SoundFX.click();
-      openBuilder();
     });
 
     document.getElementById("kh-btn-solo").addEventListener("click", () => {
@@ -1034,7 +1011,11 @@ window.KahootEngine = (function () {
     open(container, opts = {}) {
       containerEl = container;
       hooks = opts;
-      renderHub(opts.prefillPin || "");
+      if (opts.startAsHost) {
+        openBuilder();
+      } else {
+        renderHub(opts.prefillPin || "");
+      }
     },
     stop() {
       stopAllTimers();
