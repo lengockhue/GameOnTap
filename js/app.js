@@ -120,6 +120,7 @@
     play: document.getElementById("view-play"),
     result: document.getElementById("view-result"),
     nameWheel: document.getElementById("view-name-wheel"),
+    live: document.getElementById("view-live"),
   };
 
   const els = {
@@ -350,6 +351,7 @@
   function showView(name) {
     stopTimer();
     if (window.TinMiniGames) window.TinMiniGames.stopAll();
+    if (name !== "live" && window.LiveClassroom) window.LiveClassroom.cleanupSubscriptions();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -686,12 +688,56 @@
                 <div class="result-stat-label">${escapeHtml(res.extraLabel)}</div>
               </div>
             </div>
-            <div class="result-actions">
+            <div class="result-submit-cloud" id="result-submit-cloud">
+        <div style="font-size:13.5px; font-weight:900; color:#047857;">📤 Nộp điểm lên Bảng Điểm Lớp Thầy Lê Ngọc Khuê:</div>
+        <div class="result-submit-row">
+          <input type="text" id="res-stu-name" class="teacher-input" placeholder="Họ và tên học sinh..." value="${escapeHtml(state.tugPlayerName || "")}" />
+          <input type="text" id="res-stu-class" class="teacher-input" placeholder="Lớp (vd: 9.1)" style="max-width:130px;" />
+          <button type="button" class="btn-tile-start" id="btn-submit-cloud-score" style="width:auto; padding:9px 18px; font-size:13.5px;">☁️ Nộp điểm</button>
+        </div>
+      </div>
+
+      <div class="result-actions">
               <button type="button" class="btn-cta-3d" id="btn-replay">🔄 Chơi lại lượt này</button>
               <button type="button" class="btn-outline" id="btn-result-home">🏠 Về trang chủ</button>
             </div>
           `;
-          document.getElementById("btn-replay").addEventListener("click", () => {
+          const submitCloudBtn = document.getElementById("btn-submit-cloud-score");
+    if (submitCloudBtn && window.LiveClassroom) {
+      submitCloudBtn.addEventListener("click", async () => {
+        const sName = (document.getElementById("res-stu-name").value || "").trim();
+        const sClass = (document.getElementById("res-stu-class").value || "").trim();
+        if (!sName) {
+          showToast("Hãy nhập họ tên của em trước khi nộp điểm nhé!");
+          return;
+        }
+        submitCloudBtn.disabled = true;
+        submitCloudBtn.textContent = "⏳ Đang gửi...";
+        try {
+          await window.LiveClassroom.submitClassScore({
+            studentName: sName,
+            className: sClass,
+            gameTitle: game.title,
+            score: state.score,
+            maxScore: maxPossible,
+            correctCount: state.correctCount,
+            totalQuestions: total,
+          });
+          window.SoundFX.correct(2);
+          document.getElementById("result-submit-cloud").innerHTML = `
+            <div style="font-weight:900; color:#15803d; text-align:center;">
+              ✅ Đã nộp điểm của <strong>${escapeHtml(sName)}</strong> ${sClass ? `(Lớp ${escapeHtml(sClass)})` : ""} lên Bảng Điểm Lớp thành công!
+            </div>
+          `;
+        } catch (err) {
+          submitCloudBtn.disabled = false;
+          submitCloudBtn.textContent = "☁️ Nộp điểm";
+          showToast(`❌ Lỗi nộp điểm: ${err.message || "Kiểm tra mạng"}`);
+        }
+      });
+    }
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
             window.SoundFX.click();
             startArcade(mode);
           });
@@ -1625,11 +1671,55 @@
         </div>
       </div>
 
+      <div class="result-submit-cloud" id="result-submit-cloud">
+        <div style="font-size:13.5px; font-weight:900; color:#047857;">📤 Nộp điểm lên Bảng Điểm Lớp Thầy Lê Ngọc Khuê:</div>
+        <div class="result-submit-row">
+          <input type="text" id="res-stu-name" class="teacher-input" placeholder="Họ và tên học sinh..." value="${escapeHtml(state.tugPlayerName || "")}" />
+          <input type="text" id="res-stu-class" class="teacher-input" placeholder="Lớp (vd: 9.1)" style="max-width:130px;" />
+          <button type="button" class="btn-tile-start" id="btn-submit-cloud-score" style="width:auto; padding:9px 18px; font-size:13.5px;">☁️ Nộp điểm</button>
+        </div>
+      </div>
+
       <div class="result-actions">
         <button type="button" class="btn-cta-3d" id="btn-replay">🔄 Chơi lại lượt này</button>
         <button type="button" class="btn-outline" id="btn-result-home">🏠 Về trang chủ</button>
       </div>
     `;
+
+    const submitCloudBtn = document.getElementById("btn-submit-cloud-score");
+    if (submitCloudBtn && window.LiveClassroom) {
+      submitCloudBtn.addEventListener("click", async () => {
+        const sName = (document.getElementById("res-stu-name").value || "").trim();
+        const sClass = (document.getElementById("res-stu-class").value || "").trim();
+        if (!sName) {
+          showToast("Hãy nhập họ tên của em trước khi nộp điểm nhé!");
+          return;
+        }
+        submitCloudBtn.disabled = true;
+        submitCloudBtn.textContent = "⏳ Đang gửi...";
+        try {
+          await window.LiveClassroom.submitClassScore({
+            studentName: sName,
+            className: sClass,
+            gameTitle: game.title,
+            score: state.score,
+            maxScore: maxPossible,
+            correctCount: state.correctCount,
+            totalQuestions: total,
+          });
+          window.SoundFX.correct(2);
+          document.getElementById("result-submit-cloud").innerHTML = `
+            <div style="font-weight:900; color:#15803d; text-align:center;">
+              ✅ Đã nộp điểm của <strong>${escapeHtml(sName)}</strong> ${sClass ? `(Lớp ${escapeHtml(sClass)})` : ""} lên Bảng Điểm Lớp thành công!
+            </div>
+          `;
+        } catch (err) {
+          submitCloudBtn.disabled = false;
+          submitCloudBtn.textContent = "☁️ Nộp điểm";
+          showToast(`❌ Lỗi nộp điểm: ${err.message || "Kiểm tra mạng"}`);
+        }
+      });
+    }
 
     document.getElementById("btn-replay").addEventListener("click", () => {
       window.SoundFX.click();
@@ -2347,8 +2437,415 @@
     });
   }
 
+  /* ==================== LIVE CLASSROOM & SUPABASE GRADEBOOK UI ==================== */
+  const btnOpenLive = document.getElementById("btn-open-live");
+  const btnLiveBack = document.getElementById("btn-live-back");
+  const lhMode = document.getElementById("lh-mode");
+  const lhCount = document.getElementById("lh-count");
+  const lhTeam1 = document.getElementById("lh-team1");
+  const lhTeam2 = document.getElementById("lh-team2");
+  const lhTeamsRow = document.getElementById("lh-teams-row");
+  const lhBankPreview = document.getElementById("lh-bank-preview");
+  const lhSetup = document.getElementById("live-host-setup");
+  const lhProjector = document.getElementById("live-host-projector");
+  const btnLhCreate = document.getElementById("btn-lh-create");
+
+  const ljForm = document.getElementById("live-join-form");
+  const ljPin = document.getElementById("lj-pin");
+  const ljClass = document.getElementById("lj-class");
+  const ljName = document.getElementById("lj-name");
+  const ljTeamWrap = document.getElementById("lj-team-wrap");
+  const ljBlueBtn = document.getElementById("lj-team-blue-btn");
+  const ljRedBtn = document.getElementById("lj-team-red-btn");
+  const livePlayerStage = document.getElementById("live-player-stage");
+  let ljSelectedTeam = "blue";
+
+  const gbFilterClass = document.getElementById("gb-filter-class");
+  const gbTableWrap = document.getElementById("gb-table-wrap");
+  let cachedGradebookRows = [];
+
+  function switchLiveTab(tabName) {
+    document.querySelectorAll("[data-live-tab]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.liveTab === tabName)
+    );
+    document.getElementById("live-tab-join").classList.toggle("hidden", tabName !== "join");
+    document.getElementById("live-tab-host").classList.toggle("hidden", tabName !== "host");
+    document.getElementById("live-tab-gradebook").classList.toggle("hidden", tabName !== "gradebook");
+
+    if (tabName === "host" && lhBankPreview) {
+      let bankTxt = getBankLabel(teacherCfg.globalBank);
+      if (window.SGK_TIN6789 && window.SGK_TIN6789[teacherCfg.globalBank] && teacherCfg.globalLesson !== "all") {
+        const ls = window.SGK_TIN6789[teacherCfg.globalBank].lessons.find((l) => l.id === teacherCfg.globalLesson);
+        if (ls) bankTxt += ` • ${ls.title}`;
+      }
+      lhBankPreview.textContent = `📚 Bộ đề sẽ dùng: ${bankTxt}`;
+    }
+    if (tabName === "gradebook") {
+      loadGradebook();
+    }
+  }
+
+  function openLiveView(defaultTab = "join", prefillPin = "") {
+    showView("live");
+    switchLiveTab(defaultTab);
+    if (prefillPin && ljPin) {
+      ljPin.value = prefillPin;
+      inspectRoomPin(prefillPin);
+    }
+  }
+
+  async function inspectRoomPin(pinVal) {
+    if (!window.LiveClassroom || !ljTeamWrap) return;
+    const clean = String(pinVal || "").trim();
+    if (clean.length < 4) {
+      ljTeamWrap.classList.add("hidden");
+      return;
+    }
+    try {
+      const rm = await window.LiveClassroom.lookupRoom(clean);
+      if (rm && rm.mode === "tug") {
+        ljBlueBtn.textContent = `🔵 ${rm.team1_name}`;
+        ljRedBtn.textContent = `🔴 ${rm.team2_name}`;
+        ljTeamWrap.classList.remove("hidden");
+      } else {
+        ljTeamWrap.classList.add("hidden");
+      }
+    } catch {
+      ljTeamWrap.classList.add("hidden");
+    }
+  }
+
+  async function loadGradebook() {
+    if (!window.LiveClassroom || !gbTableWrap) return;
+    gbTableWrap.innerHTML = `<p style="text-align:center; padding:24px; color:var(--text-muted); font-weight:700;">⏳ Đang tải bảng điểm từ Supabase...</p>`;
+    try {
+      const rows = await window.LiveClassroom.fetchClassScores(gbFilterClass ? gbFilterClass.value : "");
+      cachedGradebookRows = rows;
+      if (rows.length === 0) {
+        gbTableWrap.innerHTML = `<p style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">Chưa có học sinh nào nộp điểm. Khi học sinh thi Phòng Live hoặc bấm "Nộp điểm" cuối mỗi game, kết quả sẽ hiện ngay tại đây!</p>`;
+        return;
+      }
+      gbTableWrap.innerHTML = `
+        <table class="gb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Trò chơi / Bộ đề</th>
+              <th>Điểm</th>
+              <th>Đúng</th>
+              <th>Thời gian</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (r, idx) => `
+              <tr>
+                <td><strong>${idx + 1}</strong></td>
+                <td><strong>${escapeHtml(r.student_name)}</strong></td>
+                <td>${escapeHtml(r.class_name || "—")}</td>
+                <td>${escapeHtml(r.game_title)}</td>
+                <td><strong style="color:#4f46e5;">${formatScore(Number(r.score))}</strong> / ${formatScore(Number(r.max_score))}</td>
+                <td>${r.correct_count}/${r.total_questions}</td>
+                <td style="font-size:12px; color:var(--text-soft);">${new Date(r.created_at).toLocaleString("vi-VN")}</td>
+              </tr>
+            `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    } catch (err) {
+      gbTableWrap.innerHTML = `<p style="text-align:center; padding:24px; color:#dc2626; font-weight:700;">❌ Không tải được bảng điểm: ${escapeHtml(err.message)}</p>`;
+    }
+  }
+
+  function renderLiveStudentScreen(room) {
+    const ls = window.LiveClassroom.state;
+    const questions = room.questions || [];
+
+    if (room.status === "waiting") {
+      livePlayerStage.innerHTML = `
+        <div style="text-align:center; padding:28px 16px;">
+          <div style="font-size:52px; margin-bottom:10px;">⏳</div>
+          <h2 class="tug-lobby-title">Đã Vào Phòng ${escapeHtml(room.code)}!</h2>
+          <p class="tug-lobby-sub">Xin chào <strong>${escapeHtml(ls.myPlayer.player_name)}</strong>! Hãy chờ Thầy Lê Ngọc Khuê bấm <strong>BẮT ĐẦU</strong> trên máy chiếu nhé...</p>
+          <div class="share-bank-pill" style="display:inline-block;">
+            ${room.mode === "tug" ? (ls.myPlayer.team === "blue" ? `🔵 Đội của em: ${escapeHtml(room.team1_name)}` : `🔴 Đội của em: ${escapeHtml(room.team2_name)}`) : "⚡ Chế độ: Kahoot! Live"}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (room.status === "finished" || ls.qIndex >= questions.length) {
+      window.SoundFX.victory();
+      window.ConfettiFX.celebrate();
+      livePlayerStage.innerHTML = `
+        <div style="text-align:center; padding:26px 16px;">
+          <div style="font-size:60px; margin-bottom:8px;">🏆</div>
+          <h2 class="tug-lobby-title">Hoàn Thành Trận Đấu Live!</h2>
+          <p class="tug-lobby-sub">Điểm của <strong>${escapeHtml(ls.myPlayer.player_name)}</strong> đã được gửi trực tiếp lên máy chiếu &amp; Bảng điểm lớp!</p>
+          <div class="result-stats" style="max-width:460px; margin:16px auto;">
+            <div class="result-stat-box">
+              <div class="result-stat-val">${ls.score} đ</div>
+              <div class="result-stat-label">Tổng điểm</div>
+            </div>
+            <div class="result-stat-box">
+              <div class="result-stat-val">${ls.correct}/${questions.length}</div>
+              <div class="result-stat-label">Câu đúng</div>
+            </div>
+            <div class="result-stat-box">
+              <div class="result-stat-val">✅</div>
+              <div class="result-stat-label">Đã lưu Cloud</div>
+            </div>
+          </div>
+          <button type="button" class="btn-outline" id="btn-live-student-done">🏠 Quay lại trang chủ</button>
+        </div>
+      `;
+      document.getElementById("btn-live-student-done").addEventListener("click", () => {
+        window.SoundFX.click();
+        ljForm.classList.remove("hidden");
+        livePlayerStage.classList.add("hidden");
+        showView("home");
+      });
+      return;
+    }
+
+    const q = questions[ls.qIndex];
+    ls.answered = false;
+    ls.qStartTime = Date.now();
+    const isKahoot = room.mode === "kahoot";
+    const shapes = ["▲", "◆", "●", "■"];
+    const letters = ["A", "B", "C", "D"];
+
+    livePlayerStage.innerHTML = `
+      <div class="arcade-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-weight:900;">
+        <span>📡 Phòng ${escapeHtml(room.code)} • Câu ${ls.qIndex + 1}/${questions.length}</span>
+        <span style="color:#4f46e5;">🎯 Điểm của em: ${ls.score} đ</span>
+      </div>
+      <h2 class="q-text">${escapeHtml(q.question)}</h2>
+      <div class="${isKahoot ? "kahoot-grid" : "options-grid"}">
+        ${q.options
+          .map(
+            (opt, idx) =>
+              isKahoot
+                ? `<button type="button" class="kahoot-btn k-${idx}" data-lq-opt="${idx}"><span class="kahoot-shape">${shapes[idx]}</span><span>${escapeHtml(opt)}</span></button>`
+                : `<button type="button" class="option-btn" data-lq-opt="${idx}"><span class="option-letter">${letters[idx]}</span><span>${escapeHtml(opt)}</span></button>`
+          )
+          .join("")}
+      </div>
+      <div id="live-q-fb"></div>
+    `;
+
+    livePlayerStage.querySelectorAll("[data-lq-opt]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (ls.answered) return;
+        ls.answered = true;
+        const chosen = Number(btn.dataset.lqOpt);
+        const ok = chosen === q.answer;
+        const elapsed = (Date.now() - ls.qStartTime) / 1000;
+        const gained = ok ? (isKahoot ? Math.max(500, Math.round(1000 - elapsed * 25)) : 1) : 0;
+
+        if (ok) {
+          ls.score += gained;
+          ls.correct += 1;
+          window.SoundFX.correct(ls.correct);
+        } else {
+          window.SoundFX.wrong();
+        }
+
+        livePlayerStage.querySelectorAll("[data-lq-opt]").forEach((b) => {
+          b.disabled = true;
+          const idx = Number(b.dataset.lqOpt);
+          if (idx === q.answer) b.classList.add("correct");
+          else if (idx === chosen && !ok) b.classList.add("wrong");
+        });
+
+        const isLast = ls.qIndex + 1 >= questions.length;
+        window.LiveClassroom.updateMyProgress({
+          score: ls.score,
+          correct: ls.correct,
+          totalAnswered: ls.qIndex + 1,
+          finished: isLast,
+        });
+
+        document.getElementById("live-q-fb").innerHTML = `
+          <div class="feedback-box ${ok ? "correct" : "wrong"}">
+            <div class="feedback-title">${ok ? `🎉 Chính xác! (+${gained} đ đã cập nhật lên máy chiếu!)` : "💡 Chưa chính xác!"}</div>
+            <p class="feedback-explain">${escapeHtml(q.explain || "")}</p>
+          </div>
+          <div class="next-row">
+            <button type="button" class="btn-next" id="btn-lq-next">${isLast ? "🏁 Hoàn thành" : "Câu tiếp theo →"}</button>
+          </div>
+        `;
+        document.getElementById("btn-lq-next").addEventListener("click", () => {
+          window.SoundFX.click();
+          ls.qIndex += 1;
+          renderLiveStudentScreen(window.LiveClassroom.state.room);
+        });
+      });
+    });
+  }
+
+  if (btnOpenLive) {
+    btnOpenLive.addEventListener("click", () => {
+      window.SoundFX.click();
+      openLiveView("join");
+    });
+  }
+  if (btnLiveBack) {
+    btnLiveBack.addEventListener("click", () => {
+      window.SoundFX.click();
+      renderTilesGrid();
+      showView("home");
+    });
+  }
+  document.querySelectorAll("[data-live-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.SoundFX.click();
+      switchLiveTab(btn.dataset.liveTab);
+    });
+  });
+
+  if (lhMode && lhTeamsRow) {
+    lhMode.addEventListener("change", () => {
+      lhTeamsRow.classList.toggle("hidden", lhMode.value !== "tug");
+    });
+  }
+
+  if (btnLhCreate) {
+    btnLhCreate.addEventListener("click", async () => {
+      window.SoundFX.click();
+      btnLhCreate.disabled = true;
+      btnLhCreate.textContent = "⏳ Đang tạo phòng trên Supabase...";
+      try {
+        const mode = lhMode.value;
+        const count = Number(lhCount.value || 8);
+        const pool = getMcqPoolByBank(teacherCfg.globalBank || "all").slice(0, count);
+        const title = getBankLabel(teacherCfg.globalBank || "all");
+        const room = await window.LiveClassroom.createLiveRoom({
+          mode,
+          title,
+          team1Name: lhTeam1.value.trim() || "Đội Tia Chớp",
+          team2Name: lhTeam2.value.trim() || "Đội Phượng Hoàng",
+          questions: pool,
+        });
+
+        lhSetup.classList.add("hidden");
+        lhProjector.classList.remove("hidden");
+
+        const renderProj = (rm, players) => {
+          window.LiveClassroom.renderHostProjector(lhProjector, rm, players, {
+            onStart: async () => {
+              window.SoundFX.correct(3);
+              const updated = await window.LiveClassroom.setRoomStatus(rm.code, "playing");
+              renderProj(updated, window.LiveClassroom.state.players);
+              showToast("🔥 Trận đấu đã BẮT ĐẦU trên tất cả máy học sinh!");
+            },
+            onFinish: async () => {
+              window.SoundFX.victory();
+              window.ConfettiFX.celebrate();
+              const updated = await window.LiveClassroom.setRoomStatus(rm.code, "finished");
+              renderProj(updated, window.LiveClassroom.state.players);
+              showToast("🏁 Đã kết thúc trận đấu! Bấm Xuất Excel để lưu điểm.");
+            },
+            onExport: () => {
+              window.SoundFX.click();
+              window.LiveClassroom.exportScoresToExcel(
+                window.LiveClassroom.state.players.map((p) => ({
+                  ...p,
+                  game_title: `${rm.mode === "tug" ? "Kéo Co Live" : "Kahoot! Live"} (${rm.title})`,
+                  max_score: rm.mode === "kahoot" ? (rm.questions || []).length * 1000 : (rm.questions || []).length,
+                  total_questions: (rm.questions || []).length,
+                  created_at: p.updated_at,
+                })),
+                `PhongThi_${rm.code}.csv`
+              );
+              showToast("📥 Đã xuất bảng điểm phòng thi ra file Excel!");
+            },
+          });
+        };
+
+        window.LiveClassroom.subscribeAsHost(room.code, renderProj);
+        showToast(`📡 Đã mở phòng mã ${room.code}! Chiếu Mã PIN & QR cho cả lớp nhé.`);
+      } catch (err) {
+        showToast(`❌ Lỗi tạo phòng: ${err.message}`);
+      } finally {
+        btnLhCreate.disabled = false;
+        btnLhCreate.textContent = "📡 TẠO PHÒNG & LẤY MÃ PIN NGAY!";
+      }
+    });
+  }
+
+  if (ljPin) {
+    ljPin.addEventListener("input", () => inspectRoomPin(ljPin.value));
+  }
+  document.querySelectorAll("[data-lj-team]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.SoundFX.click();
+      ljSelectedTeam = btn.dataset.ljTeam;
+      document.querySelectorAll("[data-lj-team]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.ljTeam === ljSelectedTeam)
+      );
+    });
+  });
+
+  if (ljForm) {
+    ljForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-lj-submit");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang kết nối phòng...";
+      try {
+        const { room } = await window.LiveClassroom.joinRoom({
+          code: ljPin.value.trim(),
+          playerName: ljName.value.trim(),
+          className: ljClass.value.trim(),
+          team: ljSelectedTeam,
+        });
+        ljForm.classList.add("hidden");
+        livePlayerStage.classList.remove("hidden");
+        renderLiveStudentScreen(room);
+        window.LiveClassroom.subscribeAsPlayer(room.code, (updatedRoom) => {
+          renderLiveStudentScreen(updatedRoom);
+        });
+        window.SoundFX.correct(1);
+      } catch (err) {
+        showToast(`❌ ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 VÀO PHÒNG THI NGAY!";
+      }
+    });
+  }
+
+  const btnGbRefresh = document.getElementById("btn-gb-refresh");
+  const btnGbExport = document.getElementById("btn-gb-export");
+  if (btnGbRefresh) btnGbRefresh.addEventListener("click", () => { window.SoundFX.click(); loadGradebook(); });
+  if (gbFilterClass) gbFilterClass.addEventListener("input", () => loadGradebook());
+  if (btnGbExport) {
+    btnGbExport.addEventListener("click", () => {
+      window.SoundFX.click();
+      if (!cachedGradebookRows.length) {
+        showToast("Chưa có dữ liệu điểm để xuất!");
+        return;
+      }
+      window.LiveClassroom.exportScoresToExcel(cachedGradebookRows, "BangDiemLop_ThayKhue.csv");
+      showToast("📥 Đã xuất Bảng Điểm Lớp ra file Excel (.csv)!");
+    });
+  }
+
   /* ==================== AUTO-APPLY INCOMING SHARED LINK ==================== */
   async function applyIncomingShareLink() {
+    const hash = window.location.hash || "";
+    const roomMatch = hash.match(/^#room=(\d{4,6})$/);
+    if (roomMatch) {
+      openLiveView("join", roomMatch[1]);
+      return;
+    }
     if (!window.ShareTools) return;
     const incoming = await window.ShareTools.parseIncomingHash();
     if (!incoming) return;
