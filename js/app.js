@@ -443,6 +443,7 @@
 
           return `
             <article class="game-tile featured">
+              <button type="button" class="tile-share-btn" data-share-type="${tile.action.type}" data-share-id="${tile.action.gameId || tile.action.mode || tile.action.grade || ""}" title="Tạo Link &amp; Mã QR chia sẻ">🔗</button>
               <span class="featured-badge">${tile.badge}</span>
               <h2 class="tile-title" data-tile-action="${tile.id}">${escapeHtml(tile.title)}</h2>
               <div class="tile-body">
@@ -480,8 +481,12 @@
             ? `<div class="tile-meta-chips">${bankChip}${scoreChip}</div>`
             : "";
 
+        const shareIdVal = tile.action ? (tile.action.gameId || tile.action.mode || tile.action.grade || "") : "";
+        const shareTypeVal = tile.action ? tile.action.type : "home";
+
         return `
           <article class="game-tile">
+            <button type="button" class="tile-share-btn" data-share-type="${shareTypeVal}" data-share-id="${shareIdVal}" title="Tạo Link &amp; Mã QR cho ${escapeHtml(tile.title)}">🔗</button>
             <h2 class="tile-title" data-tile-action="${tile.id}">${escapeHtml(tile.title)}</h2>
             <div class="tile-body">
               <div class="tile-left">
@@ -514,6 +519,15 @@
         const tile = TILES.find((t) => t.id === btn.dataset.tileId);
         const lk = tile && tile.quickLinks[Number(btn.dataset.linkIdx)];
         if (lk) handleTileAction(lk.action);
+      });
+    });
+
+    // Bind per-tile Share QR buttons
+    els.gamesGrid.querySelectorAll(".tile-share-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.SoundFX.click();
+        openShareModal(btn.dataset.shareType, btn.dataset.shareId);
       });
     });
   }
@@ -2044,11 +2058,257 @@
 
   // 5-Card Pastel Arena Showcase Strip
   document.querySelectorAll("[data-arena-mode]").forEach((card) => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".tile-share-btn")) return;
       window.SoundFX.click();
       startArcade(card.dataset.arenaMode);
     });
   });
+
+  document.querySelectorAll("#arena-strip .tile-share-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.SoundFX.click();
+      openShareModal(btn.dataset.shareType, btn.dataset.shareId);
+    });
+  });
+
+  /* ==================== SHARE LINK & QR CODE MODAL ==================== */
+  const shareModal = document.getElementById("share-modal");
+  const shareModalBox = document.getElementById("share-modal-box");
+  const shareGameSelect = document.getElementById("share-game-select");
+  const shareBankInfo = document.getElementById("share-bank-info");
+  const shareQrImg = document.getElementById("share-qr-img");
+  const shareUrlInput = document.getElementById("share-url-input");
+  const shareQrWarn = document.getElementById("share-qr-warn");
+  const btnDownloadQr = document.getElementById("btn-download-qr");
+  const btnProjectorQr = document.getElementById("btn-projector-qr");
+
+  function buildShareTargetOptions() {
+    if (!shareGameSelect) return;
+    const opts = [
+      `<option value="home|">🏠 Toàn bộ Trang chủ (áp dụng sẵn bộ đề GV)</option>`,
+      `<optgroup label="⚡ 5 Đấu trường nổi bật">`,
+      `<option value="arcade|kahoot">⚡ Games Kahoot! (Trả lời nhanh)</option>`,
+      `<option value="arcade|canva">🎨 Mini Canva (Sưu tầm Sticker)</option>`,
+      `<option value="arcade|tug">💪 Arena Kéo Co (Chọn đội thi đấu)</option>`,
+      `<option value="arcade|chuongvang">🔔 Chuông Vàng (Có 50/50)</option>`,
+      `<option value="arcade|duaxe">🏎️ Arena Đua Xe Tốc Độ</option>`,
+      `</optgroup>`,
+      `<optgroup label="🎮 Trò chơi tương tác &amp; Vòng quay">`,
+      `<option value="name-wheel|6">🎡 Vòng Quay Gọi Tên Học Sinh</option>`,
+      `<option value="arcade|mines">💣 Dò Mìn Trắc Nghiệm</option>`,
+      `<option value="arcade|zombie">🧟 Chặn Zombie</option>`,
+      `<option value="arcade|puzzle">🖼️ Trò Chơi Lật Mảnh Ghép</option>`,
+      `<option value="arcade|wheel">🎡 Vòng Quay May Mắn Câu Hỏi</option>`,
+      `<option value="arcade|match-all">🧩 Kéo Thả Nối Ý</option>`,
+      `<option value="arcade|flashcard">🃏 Thẻ Lật Ghi Nhớ (Flashcard)</option>`,
+      `</optgroup>`,
+      `<optgroup label="📚 Các Đấu trường môn học">`,
+      `<option value="intro|gdcd9">⚖️ Đấu Trường GDCD 9</option>`,
+      `<option value="intro|tin_all">💻 Đấu Trường Tin Học (Lớp 1–12)</option>`,
+      `<option value="intro|tin6">🌐 Tin Học Lớp 6 (SGK KNTT)</option>`,
+      `<option value="intro|tin7">📊 Tin Học Lớp 7 (SGK KNTT)</option>`,
+      `<option value="intro|tin8">🧮 Tin Học Lớp 8 (SGK KNTT)</option>`,
+      `<option value="intro|tin9">💡 Tin Học Lớp 9 (SGK KNTT)</option>`,
+      `<option value="intro|toan9">📐 Siêu Tốc Toán Học 9</option>`,
+      `<option value="intro|khtn9">🧪 Phòng Thí Nghiệm KHTN 9</option>`,
+      `<option value="intro|sudi9">🗺️ Hành Trình Sử &amp; Địa 9</option>`,
+      `<option value="intro|eng9">🇬🇧 English Word Master 9</option>`,
+      `<option value="intro|van9">📖 Giải Mã Ngữ Văn 9</option>`,
+      `</optgroup>`,
+    ];
+    shareGameSelect.innerHTML = opts.join("");
+  }
+
+  async function refreshShareLinkAndQr() {
+    if (!shareGameSelect || !window.ShareTools) return;
+    const [targetType, targetId] = (shareGameSelect.value || "home|").split("|");
+
+    // Describe attached question bank
+    let bankText = getBankLabel(teacherCfg.globalBank);
+    if (
+      window.SGK_TIN6789 &&
+      window.SGK_TIN6789[teacherCfg.globalBank] &&
+      teacherCfg.globalLesson &&
+      teacherCfg.globalLesson !== "all"
+    ) {
+      const ls = window.SGK_TIN6789[teacherCfg.globalBank].lessons.find(
+        (l) => l.id === teacherCfg.globalLesson
+      );
+      if (ls) bankText += ` • ${ls.title}`;
+    }
+    if (teacherCfg.globalBank === "custom") {
+      bankText += ` (${teacherCfg.customQuestions.length} câu)`;
+    }
+    if (shareBankInfo) shareBankInfo.textContent = `📚 ${bankText}`;
+
+    const url = await window.ShareTools.createShareUrl({
+      targetType,
+      targetId,
+      teacherCfg,
+    });
+
+    shareUrlInput.value = url;
+    const qrPrimary = window.ShareTools.getQrImageUrl(url, 320);
+    const qrFallback = window.ShareTools.getFallbackQrImageUrl(url, 320);
+
+    shareQrImg.onerror = () => {
+      if (shareQrImg.src !== qrFallback) {
+        shareQrImg.src = qrFallback;
+      }
+    };
+    shareQrImg.src = qrPrimary;
+    if (btnDownloadQr) btnDownloadQr.href = qrPrimary;
+
+    if (shareQrWarn) {
+      if (url.length > 1800) {
+        shareQrWarn.textContent =
+          "⚠️ Bộ đề tự soạn khá dài nên mã QR dày nét — thầy hãy dùng nút 'Sao chép Link' gửi Zalo hoặc chọn ≤ 12 câu để quét QR nhanh nhất!";
+        shareQrWarn.classList.remove("hidden");
+      } else {
+        shareQrWarn.classList.add("hidden");
+      }
+    }
+  }
+
+  function openShareModal(targetType = "home", targetId = "") {
+    buildShareTargetOptions();
+    const candidate = `${targetType || "home"}|${targetId || ""}`;
+    if (Array.from(shareGameSelect.options).some((o) => o.value === candidate)) {
+      shareGameSelect.value = candidate;
+    } else {
+      shareGameSelect.value = "home|";
+    }
+    shareModalBox.classList.remove("projector-mode");
+    if (btnProjectorQr) btnProjectorQr.textContent = "🖥️ Phóng to QR chiếu bảng";
+    shareModal.classList.remove("hidden");
+    refreshShareLinkAndQr();
+  }
+
+  function closeShareModal() {
+    if (shareModal) shareModal.classList.add("hidden");
+  }
+
+  const btnOpenShareTop = document.getElementById("btn-open-share-top");
+  const btnCloseShare = document.getElementById("btn-close-share");
+  const btnTeacherShare = document.getElementById("btn-teacher-share");
+  const btnIntroShare = document.getElementById("btn-intro-share");
+  const btnPlayShare = document.getElementById("btn-play-share");
+  const btnCopyShareUrl = document.getElementById("btn-copy-share-url");
+  const btnOpenTeacherFromShare = document.getElementById("btn-open-teacher-from-share");
+
+  if (btnOpenShareTop) {
+    btnOpenShareTop.addEventListener("click", () => {
+      window.SoundFX.click();
+      openShareModal("home", "");
+    });
+  }
+  if (btnCloseShare) btnCloseShare.addEventListener("click", closeShareModal);
+  if (shareModal) {
+    shareModal.addEventListener("click", (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
+  }
+  if (shareGameSelect) {
+    shareGameSelect.addEventListener("change", () => {
+      window.SoundFX.click();
+      refreshShareLinkAndQr();
+    });
+  }
+  if (btnTeacherShare) {
+    btnTeacherShare.addEventListener("click", () => {
+      window.SoundFX.click();
+      // Save current teacher selections before opening Share QR
+      teacherCfg.globalBank = els.globalSubjectSelect.value;
+      if (els.globalLessonSelect && !els.sgkLessonSection.classList.contains("hidden")) {
+        teacherCfg.globalLesson = els.globalLessonSelect.value || "all";
+      } else {
+        teacherCfg.globalLesson = "all";
+      }
+      if (els.globalQCountSelect) {
+        teacherCfg.questionCount = Number(els.globalQCountSelect.value || 0);
+      }
+      const newPerGame = {};
+      els.perGameList.querySelectorAll("[data-per-game]").forEach((sel) => {
+        newPerGame[sel.dataset.perGame] = sel.value;
+      });
+      teacherCfg.perGame = newPerGame;
+      saveTeacherConfig();
+      renderTilesGrid();
+      closeTeacherModal();
+      openShareModal("home", "");
+    });
+  }
+  if (btnIntroShare) {
+    btnIntroShare.addEventListener("click", () => {
+      window.SoundFX.click();
+      openShareModal("intro", state.activeGame ? state.activeGame.id : "");
+    });
+  }
+  if (btnPlayShare) {
+    btnPlayShare.addEventListener("click", () => {
+      window.SoundFX.click();
+      if (state.arcadeMode) openShareModal("arcade", state.arcadeMode);
+      else if (state.activeGame) openShareModal("intro", state.activeGame.id);
+      else openShareModal("home", "");
+    });
+  }
+  if (btnCopyShareUrl) {
+    btnCopyShareUrl.addEventListener("click", async () => {
+      window.SoundFX.click();
+      const val = shareUrlInput.value;
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast("📋 Đã sao chép Link chia sẻ! Dán vào Zalo để gửi cả lớp nhé.");
+      } catch {
+        shareUrlInput.select();
+        document.execCommand("copy");
+        showToast("📋 Đã sao chép Link chia sẻ!");
+      }
+    });
+  }
+  if (btnProjectorQr) {
+    btnProjectorQr.addEventListener("click", () => {
+      window.SoundFX.click();
+      const isBig = shareModalBox.classList.toggle("projector-mode");
+      btnProjectorQr.textContent = isBig ? "🔎 Thu gọn mã QR" : "🖥️ Phóng to QR chiếu bảng";
+    });
+  }
+  if (btnOpenTeacherFromShare) {
+    btnOpenTeacherFromShare.addEventListener("click", () => {
+      window.SoundFX.click();
+      closeShareModal();
+      openTeacherModal();
+    });
+  }
+
+  /* ==================== AUTO-APPLY INCOMING SHARED LINK ==================== */
+  async function applyIncomingShareLink() {
+    if (!window.ShareTools) return;
+    const incoming = await window.ShareTools.parseIncomingHash();
+    if (!incoming) return;
+
+    if (incoming.globalBank) teacherCfg.globalBank = incoming.globalBank;
+    if (incoming.globalLesson) teacherCfg.globalLesson = incoming.globalLesson;
+    if (incoming.questionCount !== null) teacherCfg.questionCount = incoming.questionCount;
+    if (incoming.perGame) teacherCfg.perGame = incoming.perGame;
+    if (incoming.customQuestions && incoming.customQuestions.length > 0) {
+      teacherCfg.customQuestions = incoming.customQuestions;
+    }
+
+    saveTeacherConfig();
+    renderTilesGrid();
+    showToast("🎓 Đã nhận bộ đề chia sẻ từ Thầy Lê Ngọc Khuê!");
+
+    if (incoming.targetType === "arcade" && incoming.targetId) {
+      startArcade(incoming.targetId);
+    } else if (incoming.targetType === "intro" && incoming.targetId) {
+      openIntro(incoming.targetId);
+    } else if (incoming.targetType === "name-wheel") {
+      openNameWheel(incoming.targetId || "6");
+    }
+  }
 
   /* ==================== FOOTER TESTIMONIAL CAROUSEL & FEEDBACK ==================== */
   const FB_STORAGE_KEY = "gameontap_feedbacks_v1";
@@ -2361,4 +2621,5 @@
   updateTeacherPill();
   renderFilters();
   renderTilesGrid();
+  applyIncomingShareLink();
 })();
