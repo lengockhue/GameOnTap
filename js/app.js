@@ -3142,6 +3142,11 @@
     fGoAi.addEventListener("click", (e) => {
       e.preventDefault();
       window.SoundFX.click();
+      if (window.AuthRBAC && !window.AuthRBAC.isTeacherOrAdmin()) {
+        showToast("🔒 Tính năng tạo câu hỏi AI chỉ dành cho Giáo viên / Admin. Hãy đăng nhập!");
+        document.getElementById("btn-auth-account")?.click();
+        return;
+      }
       openTeacherModal();
       document.querySelector('[data-teacher-tab="custom"]')?.click();
     });
@@ -3246,6 +3251,10 @@
     // ignore
   }
   applyTheme(savedTheme, true);
+
+  if (window.AuthRBAC) {
+    window.AuthRBAC.init({ showToast });
+  }
 
   renderFeedbackSlide();
   updateTopbarPoints();
