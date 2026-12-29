@@ -123,6 +123,7 @@
     live: document.getElementById("view-live"),
     kahoot: document.getElementById("view-kahoot"),
     quizizz: document.getElementById("view-quizizz"),
+    wayground: document.getElementById("view-wayground"),
   };
 
   const els = {
@@ -356,6 +357,7 @@
     if (name !== "live" && window.LiveClassroom) window.LiveClassroom.cleanupSubscriptions();
     if (name !== "kahoot" && window.KahootEngine) window.KahootEngine.stop();
     if (name !== "quizizz" && window.QuizizzEngine) window.QuizizzEngine.stop();
+    if (name !== "wayground" && window.WaygroundEngine) window.WaygroundEngine.stop();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -2280,6 +2282,38 @@
     });
   }
 
+  function openWaygroundHub(prefillPin = "", startAsHost = false) {
+    showView("wayground");
+    const root = document.getElementById("wayground-root");
+    if (window.WaygroundEngine && root) {
+      window.WaygroundEngine.open(root, {
+        prefillPin,
+        startAsHost,
+        showToast,
+        onExit: () => {
+          renderTilesGrid();
+          showView("home");
+        },
+        getQuestions: () => {
+          const eff = teacherCfg.globalBank || "all";
+          return {
+            title: getBankLabel(eff),
+            questions: getMcqPoolByBank(eff),
+          };
+        },
+      });
+    }
+  }
+
+  const btnWaygroundHome = document.getElementById("btn-wayground-home");
+  if (btnWaygroundHome) {
+    btnWaygroundHome.addEventListener("click", () => {
+      window.SoundFX.click();
+      renderTilesGrid();
+      showView("home");
+    });
+  }
+
   document.querySelectorAll("[data-arena-mode]").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest(".tile-share-btn")) return;
@@ -2288,6 +2322,8 @@
         openKahootHub("");
       } else if (card.dataset.arenaMode === "quizizz") {
         openQuizizzHub("");
+      } else if (card.dataset.arenaMode === "wayground") {
+        openWaygroundHub("");
       } else {
         startArcade(card.dataset.arenaMode);
       }
@@ -2317,9 +2353,10 @@
     if (!shareGameSelect) return;
     const opts = [
       `<option value="home|">🏠 Toàn bộ Trang chủ (áp dụng sẵn bộ đề GV)</option>`,
-      `<optgroup label="⚡ 6 Đấu trường nổi bật">`,
+      `<optgroup label="⚡ 7 Đấu trường nổi bật">`,
       `<option value="arcade|kahoot">⚡ Games Kahoot! (Trả lời nhanh)</option>`,
       `<option value="arcade|quizizz">🟣 Games Quizizz (Tự tốc độ &amp; Power-ups)</option>`,
+      `<option value="arcade|wayground">❄️ Games Wayground (Leo đỉnh &amp; Cửa hàng Xu)</option>`,
       `<option value="arcade|canva">🎨 Mini Canva (Sưu tầm Sticker)</option>`,
       `<option value="arcade|tug">💪 Arena Kéo Co (Chọn đội thi đấu)</option>`,
       `<option value="arcade|chuongvang">🔔 Chuông Vàng (Có 50/50)</option>`,
@@ -2448,6 +2485,22 @@
       refreshShareLinkAndQr();
     });
   }
+  const btnTeacherWaygroundHost = document.getElementById("btn-teacher-wayground-host");
+  if (btnTeacherWaygroundHost) {
+    btnTeacherWaygroundHost.addEventListener("click", () => {
+      window.SoundFX.click();
+      teacherCfg.globalBank = els.globalSubjectSelect.value;
+      if (els.globalLessonSelect && !els.sgkLessonSection.classList.contains("hidden")) {
+        teacherCfg.globalLesson = els.globalLessonSelect.value || "all";
+      } else {
+        teacherCfg.globalLesson = "all";
+      }
+      saveTeacherConfig();
+      closeTeacherModal();
+      openWaygroundHub("", true);
+    });
+  }
+
   const btnTeacherQuizizzHost = document.getElementById("btn-teacher-quizizz-host");
   if (btnTeacherQuizizzHost) {
     btnTeacherQuizizzHost.addEventListener("click", () => {
@@ -2967,6 +3020,11 @@
     const qpinMatch = hash.match(/^#qpin=(\d{4,8})$/);
     if (qpinMatch) {
       openQuizizzHub(qpinMatch[1]);
+      return;
+    }
+    const wpinMatch = hash.match(/^#wpin=(\d{4,8})$/);
+    if (wpinMatch) {
+      openWaygroundHub(wpinMatch[1]);
       return;
     }
     const roomMatch = hash.match(/^#room=(\d{4,6})$/);
