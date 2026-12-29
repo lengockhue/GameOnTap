@@ -124,6 +124,7 @@
     kahoot: document.getElementById("view-kahoot"),
     quizizz: document.getElementById("view-quizizz"),
     wayground: document.getElementById("view-wayground"),
+    zep: document.getElementById("view-zep"),
   };
 
   const els = {
@@ -358,6 +359,7 @@
     if (name !== "kahoot" && window.KahootEngine) window.KahootEngine.stop();
     if (name !== "quizizz" && window.QuizizzEngine) window.QuizizzEngine.stop();
     if (name !== "wayground" && window.WaygroundEngine) window.WaygroundEngine.stop();
+    if (name !== "zep" && window.ZepQuizEngine) window.ZepQuizEngine.stop();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -2314,6 +2316,36 @@
     });
   }
 
+  function openZepWorld() {
+    showView("zep");
+    const root = document.getElementById("zep-root");
+    if (window.ZepQuizEngine && root) {
+      window.ZepQuizEngine.open(root, {
+        showToast,
+        onExit: () => {
+          renderTilesGrid();
+          showView("home");
+        },
+        getQuestions: () => {
+          const eff = teacherCfg.globalBank || "all";
+          return {
+            title: getBankLabel(eff),
+            questions: getMcqPoolByBank(eff),
+          };
+        },
+      });
+    }
+  }
+
+  const btnZepHome = document.getElementById("btn-zep-home");
+  if (btnZepHome) {
+    btnZepHome.addEventListener("click", () => {
+      window.SoundFX.click();
+      renderTilesGrid();
+      showView("home");
+    });
+  }
+
   document.querySelectorAll("[data-arena-mode]").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest(".tile-share-btn")) return;
@@ -2324,6 +2356,8 @@
         openQuizizzHub("");
       } else if (card.dataset.arenaMode === "wayground") {
         openWaygroundHub("");
+      } else if (card.dataset.arenaMode === "zep") {
+        openZepWorld();
       } else {
         startArcade(card.dataset.arenaMode);
       }
@@ -2353,10 +2387,11 @@
     if (!shareGameSelect) return;
     const opts = [
       `<option value="home|">🏠 Toàn bộ Trang chủ (áp dụng sẵn bộ đề GV)</option>`,
-      `<optgroup label="⚡ 7 Đấu trường nổi bật">`,
+      `<optgroup label="⚡ 8 Đấu trường nổi bật">`,
       `<option value="arcade|kahoot">⚡ Games Kahoot! (Trả lời nhanh)</option>`,
       `<option value="arcade|quizizz">🟣 Games Quizizz (Tự tốc độ &amp; Power-ups)</option>`,
       `<option value="arcade|wayground">❄️ Games Wayground (Leo đỉnh &amp; Cửa hàng Xu)</option>`,
+      `<option value="arcade|zep">🐝 Games ZEP Quiz (Bản đồ 2D Tổ ong)</option>`,
       `<option value="arcade|canva">🎨 Mini Canva (Sưu tầm Sticker)</option>`,
       `<option value="arcade|tug">💪 Arena Kéo Co (Chọn đội thi đấu)</option>`,
       `<option value="arcade|chuongvang">🔔 Chuông Vàng (Có 50/50)</option>`,
