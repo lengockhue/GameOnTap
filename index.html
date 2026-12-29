@@ -174,6 +174,15 @@
           <div class="arena-sub">TỰ TỐC ĐỘ &amp; POWER-UPS</div>
         </div>
 
+        <div class="arena-card arena-wayground" data-arena-mode="wayground" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="wayground" title="Tạo Link &amp; Mã QR cho Games Wayground">🔗</button>
+          <div class="arena-logo-pill wayground-pill">
+            <span class="wayground-word">WAYGROUND</span>
+          </div>
+          <div class="arena-title">GAMES WAYGROUND</div>
+          <div class="arena-sub">LEO ĐỈNH &amp; CỬA HÀNG XU</div>
+        </div>
+
         <div class="arena-card arena-canva" data-arena-mode="canva" role="button" tabindex="0">
           <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="canva" title="Tạo Link &amp; Mã QR cho Mini Canva">🔗</button>
           <div class="arena-logo-sq canva-sq">Canva</div>
@@ -485,6 +494,13 @@
       </div>
       <div id="quizizz-root"></div>
     </section>
+    <!-- ==================== VIEW 9: GAMES WAYGROUND ==================== -->
+    <section id="view-wayground" class="view">
+      <div class="back-row">
+        <button class="btn-back" id="btn-wayground-home" type="button">← Quay lại trang chủ</button>
+      </div>
+      <div id="wayground-root"></div>
+    </section>
   </main>
 
   <!-- Teacher Question Bank & Per-Game Subject Modal -->
@@ -624,9 +640,10 @@
       <div class="modal-footer">
         <button class="btn-soft-danger" id="btn-reset-teacher" type="button">↺ Đặt lại mặc định</button>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-soft-primary" id="btn-teacher-quizizz-host" type="button" style="background:#fae8ff; color:#86198f;">🟣 Mở Phòng Quizizz</button>
-          <button class="btn-soft-primary" id="btn-teacher-kahoot-host" type="button" style="background:#f3e8ff; color:#7e22ce;">⚡ Mở Phòng Kahoot!</button>
-          <button class="btn-soft-primary" id="btn-teacher-share" type="button">🔗 Tạo Link &amp; Mã QR</button>
+          <button class="btn-soft-primary" id="btn-teacher-wayground-host" type="button" style="background:#e0f2fe; color:#0369a1;">❄️ Mở Wayground</button>
+          <button class="btn-soft-primary" id="btn-teacher-quizizz-host" type="button" style="background:#fae8ff; color:#86198f;">🟣 Mở Quizizz</button>
+          <button class="btn-soft-primary" id="btn-teacher-kahoot-host" type="button" style="background:#f3e8ff; color:#7e22ce;">⚡ Mở Kahoot!</button>
+          <button class="btn-soft-primary" id="btn-teacher-share" type="button">🔗 Tạo Link &amp; QR</button>
           <button class="btn-tile-start" id="btn-save-teacher" type="button" style="width:auto; padding:9px 20px; font-size:13.5px;">✅ Áp dụng ngay</button>
         </div>
       </div>
@@ -944,6 +961,7 @@
   <script src="js/auth-rbac.js"></script>
   <script src="js/kahoot-engine.js"></script>
   <script src="js/quizizz-engine.js"></script>
+  <script src="js/wayground-engine.js"></script>
   <script src="js/name-wheel.js"></script>
   <script src="js/app.js"></script>
 </body>
