@@ -121,6 +121,7 @@
     result: document.getElementById("view-result"),
     nameWheel: document.getElementById("view-name-wheel"),
     live: document.getElementById("view-live"),
+    kahoot: document.getElementById("view-kahoot"),
   };
 
   const els = {
@@ -352,6 +353,7 @@
     stopTimer();
     if (window.TinMiniGames) window.TinMiniGames.stopAll();
     if (name !== "live" && window.LiveClassroom) window.LiveClassroom.cleanupSubscriptions();
+    if (name !== "kahoot" && window.KahootEngine) window.KahootEngine.stop();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -2209,11 +2211,49 @@
   }
 
   // 5-Card Pastel Arena Showcase Strip
+  function openKahootHub(prefillPin = "") {
+    showView("kahoot");
+    const root = document.getElementById("kahoot-root");
+    if (window.KahootEngine && root) {
+      window.KahootEngine.open(root, {
+        prefillPin,
+        showToast,
+        onExit: () => {
+          renderTilesGrid();
+          showView("home");
+        },
+        onSoloPlay: () => {
+          startArcade("kahoot");
+        },
+        getTeacherQuestions: () => {
+          const eff = teacherCfg.globalBank || "all";
+          return {
+            title: getBankLabel(eff),
+            questions: getMcqPoolByBank(eff),
+          };
+        },
+      });
+    }
+  }
+
+  const btnKahootHome = document.getElementById("btn-kahoot-home");
+  if (btnKahootHome) {
+    btnKahootHome.addEventListener("click", () => {
+      window.SoundFX.click();
+      renderTilesGrid();
+      showView("home");
+    });
+  }
+
   document.querySelectorAll("[data-arena-mode]").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest(".tile-share-btn")) return;
       window.SoundFX.click();
-      startArcade(card.dataset.arenaMode);
+      if (card.dataset.arenaMode === "kahoot") {
+        openKahootHub("");
+      } else {
+        startArcade(card.dataset.arenaMode);
+      }
     });
   });
 
@@ -2841,6 +2881,11 @@
   /* ==================== AUTO-APPLY INCOMING SHARED LINK ==================== */
   async function applyIncomingShareLink() {
     const hash = window.location.hash || "";
+    const kpinMatch = hash.match(/^#kpin=(\d{4,8})$/);
+    if (kpinMatch) {
+      openKahootHub(kpinMatch[1]);
+      return;
+    }
     const roomMatch = hash.match(/^#room=(\d{4,6})$/);
     if (roomMatch) {
       openLiveView("join", roomMatch[1]);
