@@ -55,6 +55,10 @@
       </button>
 
       <div class="topbar-actions">
+        <button class="icon-pill live-top-pill" id="btn-open-live" type="button" title="Phòng Thi Real-time (Kéo Co / Kahoot nhiều máy) & Bảng Điểm Lớp">
+          <span>📡</span>
+          <span class="hide-sm">Phòng Thi Live</span>
+        </button>
         <button class="icon-pill teacher-pill" id="btn-teacher-config" type="button" title="Giáo viên chọn môn học & bộ câu hỏi cho từng trò chơi">
           <span>👨‍🏫</span>
           <span id="teacher-pill-label">GV: Tất cả môn</span>
@@ -337,6 +341,115 @@
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== VIEW 6: PHÒNG THI LIVE & BẢNG ĐIỂM LỚP (SUPABASE) ==================== -->
+    <section id="view-live" class="view">
+      <div class="back-row" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-back" id="btn-live-back" type="button">← Về trang chủ</button>
+        <div class="live-mode-tabs">
+          <button type="button" class="live-tab active" data-live-tab="join">🎓 Học sinh vào phòng</button>
+          <button type="button" class="live-tab" data-live-tab="host">👨‍🏫 GV mở phòng (Kéo Co / Kahoot)</button>
+          <button type="button" class="live-tab" data-live-tab="gradebook">📊 Bảng điểm lớp</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: STUDENT JOIN ROOM -->
+      <div class="play-stage live-panel" id="live-tab-join">
+        <div style="text-align:center; margin-bottom:18px;">
+          <div class="q-part-tag">📡 Tham Gia Phòng Thi Trực Tuyến</div>
+          <h2 class="tug-lobby-title">Nhập Mã PIN 4 Số Từ Bảng Chiếu</h2>
+          <p class="tug-lobby-sub">Kết nối trực tiếp với máy chiếu Thầy Lê Ngọc Khuê — cùng thi Kéo Co hoặc Kahoot! Real-time</p>
+        </div>
+        <form id="live-join-form" class="live-form-box">
+          <div class="live-form-grid">
+            <div class="teacher-section">
+              <label class="teacher-label" for="lj-pin">🔑 Mã PIN phòng (4 số):</label>
+              <input type="text" id="lj-pin" class="teacher-input lj-pin-input" placeholder="VD: 4829" maxlength="6" required />
+            </div>
+            <div class="teacher-section">
+              <label class="teacher-label" for="lj-class">🏫 Lớp:</label>
+              <input type="text" id="lj-class" class="teacher-input" placeholder="VD: 9.1" required />
+            </div>
+          </div>
+          <div class="teacher-section">
+            <label class="teacher-label" for="lj-name">👤 Họ và tên học sinh:</label>
+            <input type="text" id="lj-name" class="teacher-input" placeholder="Nhập họ và tên của em..." required />
+          </div>
+          <div class="teacher-section hidden" id="lj-team-wrap">
+            <label class="teacher-label">💪 Chọn đội kéo co của em:</label>
+            <div class="lj-team-grid">
+              <button type="button" class="lj-team-btn blue active" data-lj-team="blue" id="lj-team-blue-btn">🔵 Đội Tia Chớp</button>
+              <button type="button" class="lj-team-btn red" data-lj-team="red" id="lj-team-red-btn">🔴 Đội Phượng Hoàng</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-cta-3d" id="btn-lj-submit">🚀 VÀO PHÒNG THI NGAY!</button>
+        </form>
+        <div id="live-player-stage" class="hidden"></div>
+      </div>
+
+      <!-- TAB 2: TEACHER HOST ROOM -->
+      <div class="play-stage live-panel hidden" id="live-tab-host">
+        <div id="live-host-setup">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div class="q-part-tag">👨‍🏫 Giáo Viên Mở Phòng Thi Real-time</div>
+            <h2 class="tug-lobby-title">Tạo Phòng Kéo Co / Kahoot! Nhiều Máy</h2>
+            <p class="tug-lobby-sub">Sử dụng ngay bộ câu hỏi thầy đã chọn trong thẻ <strong>👨‍🏫 GV</strong> (SGK Tin 6–9, AI tạo hoặc Excel/Word)</p>
+          </div>
+          <div class="live-form-box">
+            <div class="live-form-grid">
+              <div class="teacher-section">
+                <label class="teacher-label" for="lh-mode">🎮 Chọn chế độ thi đấu:</label>
+                <select id="lh-mode" class="teacher-select">
+                  <option value="tug">💪 Kéo Co Real-time (2 đội nhiều máy kéo chung 1 dây)</option>
+                  <option value="kahoot">⚡ Kahoot! Live (Bảng xếp hạng Top 1–2–3 trực tiếp)</option>
+                </select>
+              </div>
+              <div class="teacher-section">
+                <label class="teacher-label" for="lh-count">🔢 Số câu hỏi trận đấu:</label>
+                <select id="lh-count" class="teacher-select">
+                  <option value="5">5 câu hỏi</option>
+                  <option value="8" selected>8 câu hỏi</option>
+                  <option value="10">10 câu hỏi</option>
+                  <option value="15">15 câu hỏi</option>
+                </select>
+              </div>
+            </div>
+            <div class="live-form-grid" id="lh-teams-row">
+              <div class="teacher-section">
+                <label class="teacher-label" for="lh-team1">🔵 Tên Đội 1 (Bên trái):</label>
+                <input type="text" id="lh-team1" class="teacher-input" value="Đội Tia Chớp" />
+              </div>
+              <div class="teacher-section">
+                <label class="teacher-label" for="lh-team2">🔴 Tên Đội 2 (Bên phải):</label>
+                <input type="text" id="lh-team2" class="teacher-input" value="Đội Phượng Hoàng" />
+              </div>
+            </div>
+            <div class="share-bank-pill" id="lh-bank-preview">📚 Bộ đề sẽ dùng: Tổng hợp tất cả các môn</div>
+            <button type="button" class="btn-cta-3d" id="btn-lh-create">📡 TẠO PHÒNG &amp; LẤY MÃ PIN NGAY!</button>
+          </div>
+        </div>
+        <div id="live-host-projector" class="hidden"></div>
+      </div>
+
+      <!-- TAB 3: CENTRALIZED CLASS GRADEBOOK -->
+      <div class="play-stage live-panel hidden" id="live-tab-gradebook">
+        <div class="gb-header">
+          <div>
+            <h2 style="margin:0; font-size:22px; font-weight:900; color:#3730a3;">📊 Bảng Điểm Lớp Tập Trung (Supabase Cloud)</h2>
+            <p style="margin:4px 0 0; font-size:13.5px; color:var(--text-muted); font-weight:600;">
+              Tự động tổng hợp điểm từ Phòng Thi Live và các bài ôn tập học sinh nộp lên
+            </p>
+          </div>
+          <div class="gb-actions">
+            <input type="text" id="gb-filter-class" class="teacher-input" placeholder="Lọc lớp (vd: 9.1)..." style="width:150px;" />
+            <button type="button" class="btn-soft-primary" id="btn-gb-refresh">🔄 Làm mới</button>
+            <button type="button" class="btn-tile-start" id="btn-gb-export" style="width:auto; padding:9px 16px; font-size:13px;">📥 Xuất Excel</button>
+          </div>
+        </div>
+        <div class="gb-table-wrap" id="gb-table-wrap">
+          <p style="text-align:center; padding:24px; color:var(--text-muted); font-weight:700;">Đang tải bảng điểm...</p>
         </div>
       </div>
     </section>
@@ -687,6 +800,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/confetti.js"></script>
   <script src="js/games-data.js"></script>
@@ -695,6 +809,7 @@
   <script src="js/teacher-tools.js"></script>
   <script src="js/share-tools.js"></script>
   <script src="js/tin-minigames.js"></script>
+  <script src="js/live-classroom.js"></script>
   <script src="js/name-wheel.js"></script>
   <script src="js/app.js"></script>
 </body>
