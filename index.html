@@ -55,17 +55,21 @@
       </button>
 
       <div class="topbar-actions">
-        <button class="icon-pill live-top-pill" id="btn-open-live" type="button" title="Phòng Thi Real-time (Kéo Co / Kahoot nhiều máy) & Bảng Điểm Lớp">
+        <button class="icon-pill live-top-pill" id="btn-open-live" type="button" title="Phòng Thi Real-time (Kéo Co / Kahoot nhiều máy)">
           <span>📡</span>
           <span class="hide-sm">Phòng Thi Live</span>
         </button>
-        <button class="icon-pill teacher-pill" id="btn-teacher-config" type="button" title="Giáo viên chọn môn học & bộ câu hỏi cho từng trò chơi">
+        <button class="icon-pill teacher-pill role-teacher-only" id="btn-teacher-config" type="button" title="Giáo viên chọn môn học & bộ câu hỏi cho từng trò chơi">
           <span>👨‍🏫</span>
           <span id="teacher-pill-label">GV: Tất cả môn</span>
         </button>
-        <button class="icon-pill share-top-pill" id="btn-open-share-top" type="button" title="Tạo Link & Mã QR chia sẻ bộ đề và trò chơi cho cả lớp">
+        <button class="icon-pill share-top-pill role-teacher-only" id="btn-open-share-top" type="button" title="Tạo Link & Mã QR chia sẻ bộ đề và trò chơi cho cả lớp">
           <span>🔗</span>
           <span class="hide-sm">Chia sẻ QR</span>
+        </button>
+        <button class="icon-pill admin-top-pill role-admin-only" id="btn-open-admin" type="button" title="Quản trị hệ thống & phân quyền tài khoản">
+          <span>👑</span>
+          <span class="hide-sm">Quản trị</span>
         </button>
         <div class="stat-pill" id="stat-stars" title="Tổng điểm tích lũy">
           <span>⭐</span>
@@ -79,6 +83,10 @@
         <button class="icon-pill active" id="btn-sound-toggle" type="button" title="Bật/Tắt âm thanh">
           <span id="sound-icon">🔊</span>
           <span class="hide-sm" id="sound-label">Âm thanh</span>
+        </button>
+        <button class="icon-pill auth-top-pill" id="btn-auth-account" type="button" title="Đăng nhập / Chuyển tài khoản">
+          <span id="auth-pill-icon">🔑</span>
+          <span id="auth-pill-label">Đăng nhập</span>
         </button>
         <div class="theme-switcher" id="theme-switcher">
           <button class="icon-pill theme-trigger" id="btn-theme-toggle" type="button" title="Đổi giao diện nền website" aria-haspopup="true" aria-expanded="false">
@@ -350,8 +358,8 @@
         <button class="btn-back" id="btn-live-back" type="button">← Về trang chủ</button>
         <div class="live-mode-tabs">
           <button type="button" class="live-tab active" data-live-tab="join">🎓 Học sinh vào phòng</button>
-          <button type="button" class="live-tab" data-live-tab="host">👨‍🏫 GV mở phòng (Kéo Co / Kahoot)</button>
-          <button type="button" class="live-tab" data-live-tab="gradebook">📊 Bảng điểm lớp</button>
+          <button type="button" class="live-tab role-teacher-only" data-live-tab="host">👨‍🏫 GV mở phòng (Kéo Co / Kahoot)</button>
+          <button type="button" class="live-tab role-teacher-only" data-live-tab="gradebook">📊 Bảng điểm lớp</button>
         </div>
       </div>
 
@@ -653,6 +661,103 @@
     </div>
   </div>
 
+  <!-- Auth Modal (Login & Student Registration) -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">🔑 Tài Khoản Hệ Thống</h2>
+        <button class="modal-close" id="btn-close-auth" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div id="auth-logged-out-view">
+        <div class="teacher-tabs" role="tablist">
+          <button type="button" class="teacher-tab active" data-auth-tab="login">🔑 Đăng nhập</button>
+          <button type="button" class="teacher-tab" data-auth-tab="register">🎓 Đăng ký Học sinh</button>
+        </div>
+        <div class="modal-body">
+          <form id="auth-login-form" class="teacher-section" style="gap:11px;">
+            <div class="teacher-section">
+              <label class="teacher-label" for="auth-login-user">Tên đăng nhập:</label>
+              <input type="text" id="auth-login-user" class="teacher-input" placeholder="VD: admin, giaovien, hocsinh..." required />
+            </div>
+            <div class="teacher-section">
+              <label class="teacher-label" for="auth-login-pass">Mật khẩu:</label>
+              <input type="password" id="auth-login-pass" class="teacher-input" placeholder="Nhập mật khẩu..." required />
+            </div>
+            <button type="submit" class="btn-cta-3d" id="btn-auth-login-submit" style="padding:12px 20px; font-size:15px;">
+              🔑 Đăng nhập ngay
+            </button>
+          </form>
+
+          <form id="auth-register-form" class="teacher-section hidden" style="gap:10px;">
+            <div class="live-form-grid">
+              <input type="text" id="auth-reg-user" class="teacher-input" placeholder="Tên đăng nhập (vd: an91)" required />
+              <input type="password" id="auth-reg-pass" class="teacher-input" placeholder="Mật khẩu (≥ 4 ký tự)" required />
+            </div>
+            <div class="live-form-grid">
+              <input type="text" id="auth-reg-name" class="teacher-input" placeholder="Họ và tên học sinh" required />
+              <input type="text" id="auth-reg-class" class="teacher-input" placeholder="Lớp (vd: 9.1)" required />
+            </div>
+            <button type="submit" class="btn-cta-3d" id="btn-auth-reg-submit" style="padding:12px 20px; font-size:15px;">
+              🎓 Đăng ký tài khoản Học sinh
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="auth-logged-in-view" class="modal-body hidden" style="text-align:center; padding:24px;">
+        <div id="auth-profile-info"></div>
+        <div style="margin-top:18px; display:flex; justify-content:center; gap:10px;">
+          <button type="button" class="btn-soft-danger" id="btn-auth-logout" style="padding:10px 22px; font-size:14px;">🚪 Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal (Admin Only - Full Control) -->
+  <div class="modal-backdrop hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-box modal-box-lg" style="max-width:780px;">
+      <div class="modal-header">
+        <h2 id="admin-modal-title">👑 Quản Trị Hệ Thống (Toàn Quyền Admin)</h2>
+        <button class="modal-close" id="btn-close-admin" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" style="gap:16px;">
+        <div id="admin-sys-stats"></div>
+
+        <form class="custom-q-form" id="admin-create-user-form">
+          <div class="teacher-label">➕ Tạo tài khoản mới (Admin / Giáo viên / Học sinh):</div>
+          <div class="cq-opts-grid">
+            <input type="text" id="adm-new-user" class="teacher-input" placeholder="Tên đăng nhập (không dấu)" required />
+            <input type="password" id="adm-new-pass" class="teacher-input" placeholder="Mật khẩu" required />
+            <input type="text" id="adm-new-name" class="teacher-input" placeholder="Họ và tên" required />
+            <input type="text" id="adm-new-class" class="teacher-input" placeholder="Lớp / Tổ bộ môn" />
+          </div>
+          <div class="cq-row">
+            <select id="adm-new-role" class="teacher-select">
+              <option value="teacher">👨‍🏫 Giáo viên (Tạo &amp; mở game)</option>
+              <option value="student">🎓 Học sinh (Tham gia game)</option>
+              <option value="admin">👑 Admin (Toàn quyền)</option>
+            </select>
+            <button type="submit" class="btn-tile-start" style="width:auto; padding:9px 18px; font-size:13.5px;">✅ Tạo tài khoản</button>
+          </div>
+        </form>
+
+        <div class="teacher-section">
+          <div class="teacher-label">👥 Danh sách tài khoản trên Supabase:</div>
+          <div class="gb-table-wrap" id="admin-users-list"></div>
+        </div>
+
+        <div class="teacher-card-box" style="background:#fef2f2; border-color:#fecaca;">
+          <div class="teacher-label" style="color:#991b1b;">🗄️ Công cụ dọn dẹp dữ liệu hệ thống (Chỉ Admin):</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-soft-danger" id="btn-admin-clear-rooms">🧹 Dọn toàn bộ phòng Live cũ</button>
+            <button type="button" class="btn-soft-danger" id="btn-admin-clear-scores">🗑️ Xóa bảng điểm kiểm thử</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Achievements Modal -->
   <div class="modal-backdrop hidden" id="achievements-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-box">
@@ -819,6 +924,7 @@
   <script src="js/share-tools.js"></script>
   <script src="js/tin-minigames.js"></script>
   <script src="js/live-classroom.js"></script>
+  <script src="js/auth-rbac.js"></script>
   <script src="js/kahoot-engine.js"></script>
   <script src="js/name-wheel.js"></script>
   <script src="js/app.js"></script>
