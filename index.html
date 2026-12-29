@@ -59,6 +59,10 @@
           <span>👨‍🏫</span>
           <span id="teacher-pill-label">GV: Tất cả môn</span>
         </button>
+        <button class="icon-pill share-top-pill" id="btn-open-share-top" type="button" title="Tạo Link & Mã QR chia sẻ bộ đề và trò chơi cho cả lớp">
+          <span>🔗</span>
+          <span class="hide-sm">Chia sẻ QR</span>
+        </button>
         <div class="stat-pill" id="stat-stars" title="Tổng điểm tích lũy">
           <span>⭐</span>
           <strong id="total-points-display">0</strong>
@@ -139,38 +143,43 @@
 
       <!-- 5-Card Pastel Arena Showcase Row (Kahoot, Mini Canva, Arena Kéo Co, Chuông Vàng, Arena Đua Xe) -->
       <div class="arena-strip" id="arena-strip">
-        <button type="button" class="arena-card arena-kahoot" data-arena-mode="kahoot">
+        <div class="arena-card arena-kahoot" data-arena-mode="kahoot" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="kahoot" title="Tạo Link &amp; Mã QR cho Games Kahoot!">🔗</button>
           <div class="arena-logo-pill kahoot-pill">
             <span class="kahoot-word">Kahoot!</span>
             <span class="kahoot-go">GO</span>
           </div>
           <div class="arena-title">GAMES KAHOOT!</div>
           <div class="arena-sub">TRẢ LỜI CÂU HỎI</div>
-        </button>
+        </div>
 
-        <button type="button" class="arena-card arena-canva" data-arena-mode="canva">
+        <div class="arena-card arena-canva" data-arena-mode="canva" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="canva" title="Tạo Link &amp; Mã QR cho Mini Canva">🔗</button>
           <div class="arena-logo-sq canva-sq">Canva</div>
           <div class="arena-title">MINI CANVA</div>
           <div class="arena-sub">TRẢ LỜI CÂU HỎI</div>
-        </button>
+        </div>
 
-        <button type="button" class="arena-card arena-keoco" data-arena-mode="tug">
+        <div class="arena-card arena-keoco" data-arena-mode="tug" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="tug" title="Tạo Link &amp; Mã QR cho Arena Kéo Co">🔗</button>
           <div class="arena-logo-sq white-sq pink-ic">👥</div>
           <div class="arena-title">ARENA KÉO CO</div>
           <div class="arena-sub">TRÒ CHƠI DÂN GIAN</div>
-        </button>
+        </div>
 
-        <button type="button" class="arena-card arena-chuong" data-arena-mode="chuongvang">
+        <div class="arena-card arena-chuong" data-arena-mode="chuongvang" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="chuongvang" title="Tạo Link &amp; Mã QR cho Chuông Vàng">🔗</button>
           <div class="arena-logo-sq white-sq green-ic">🔔</div>
           <div class="arena-title">CHUÔNG VÀNG</div>
           <div class="arena-sub">ĐẤU TRÍ ĐỈNH CAO</div>
-        </button>
+        </div>
 
-        <button type="button" class="arena-card arena-duaxe" data-arena-mode="duaxe">
+        <div class="arena-card arena-duaxe" data-arena-mode="duaxe" role="button" tabindex="0">
+          <button type="button" class="tile-share-btn" data-share-type="arcade" data-share-id="duaxe" title="Tạo Link &amp; Mã QR cho Arena Đua Xe">🔗</button>
           <div class="arena-logo-sq white-sq red-ic">🎮</div>
           <div class="arena-title">ARENA ĐUA XE</div>
           <div class="arena-sub">TỐC ĐỘ KHÔNG GIỚI HẠN</div>
-        </button>
+        </div>
       </div>
 
       <!-- 5-Column Bento Tile Grid -->
@@ -181,9 +190,12 @@
 
     <!-- ==================== VIEW 2: GAME INTRO (LIKE FIRST SCREENSHOT) ==================== -->
     <section id="view-intro" class="view">
-      <div class="back-row">
+      <div class="back-row" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <button class="btn-back" id="btn-intro-back" type="button">
           ← Quay lại danh sách trò chơi
+        </button>
+        <button class="btn-back btn-share-inline" id="btn-intro-share" type="button">
+          🔗 Chia sẻ Link &amp; QR game này
         </button>
       </div>
       <div class="intro-stage" id="intro-stage">
@@ -202,6 +214,10 @@
           <span class="play-mode-badge" id="play-mode-badge">Tất cả</span>
         </div>
         <div class="play-hud">
+          <button type="button" class="hud-chip hud-share-btn" id="btn-play-share" title="Chiếu Mã QR cho học sinh vào chơi ngay">
+            <span>🔗</span>
+            <span class="hide-sm">QR</span>
+          </button>
           <div class="hud-chip hud-score">
             <span>🎯</span>
             <strong id="hud-score-val">0</strong>
@@ -462,7 +478,55 @@
 
       <div class="modal-footer">
         <button class="btn-soft-danger" id="btn-reset-teacher" type="button">↺ Đặt lại mặc định</button>
-        <button class="btn-tile-start" id="btn-save-teacher" type="button" style="width:auto; padding:9px 20px; font-size:13.5px;">✅ Áp dụng ngay</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-soft-primary" id="btn-teacher-share" type="button">🔗 Tạo Link &amp; Mã QR</button>
+          <button class="btn-tile-start" id="btn-save-teacher" type="button" style="width:auto; padding:9px 20px; font-size:13.5px;">✅ Áp dụng ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Link & QR Code Modal (For Class & All Games) -->
+  <div class="modal-backdrop hidden" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-box modal-box-lg share-modal-box" id="share-modal-box">
+      <div class="modal-header">
+        <h2 id="share-modal-title">🔗 Chia Sẻ Link &amp; Mã QR Cho Cả Lớp</h2>
+        <button class="modal-close" id="btn-close-share" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body share-modal-body">
+        <div class="share-controls-grid">
+          <div class="teacher-section">
+            <label class="teacher-label" for="share-game-select">🎮 Chọn trò chơi học sinh sẽ vào:</label>
+            <select class="teacher-select" id="share-game-select"></select>
+          </div>
+          <div class="teacher-section">
+            <label class="teacher-label" for="share-bank-info">📚 Bộ câu hỏi đang đính kèm:</label>
+            <div class="share-bank-pill" id="share-bank-info">🌐 Tổng hợp tất cả các môn</div>
+          </div>
+        </div>
+
+        <div class="share-qr-stage" id="share-qr-stage">
+          <div class="share-qr-frame">
+            <img id="share-qr-img" src="" alt="Mã QR chia sẻ trò chơi" />
+          </div>
+          <div class="share-qr-caption" id="share-qr-caption">
+            📱 Học sinh quét mã QR bằng Zalo / Camera hoặc bấm Link bên dưới để vào chơi ngay!
+          </div>
+          <div class="share-qr-warn hidden" id="share-qr-warn"></div>
+        </div>
+
+        <div class="share-link-row">
+          <input type="text" id="share-url-input" class="teacher-input" readonly />
+          <button type="button" class="btn-tile-start" id="btn-copy-share-url" style="width:auto; padding:10px 18px; font-size:13.5px; white-space:nowrap;">
+            📋 Sao chép Link
+          </button>
+        </div>
+
+        <div class="share-action-bar">
+          <button type="button" class="btn-soft-primary" id="btn-projector-qr">🖥️ Phóng to QR chiếu bảng</button>
+          <a class="btn-soft-primary" id="btn-download-qr" href="#" download="MaQR_GameOnTap.png" target="_blank" rel="noopener" style="text-decoration:none;">⬇️ Tải ảnh QR</a>
+          <button type="button" class="btn-soft-primary" id="btn-open-teacher-from-share">👨‍🏫 Đổi bộ đề</button>
+        </div>
       </div>
     </div>
   </div>
@@ -629,6 +693,7 @@
   <script src="js/informatics-data.js"></script>
   <script src="js/sgk-tin6789.js"></script>
   <script src="js/teacher-tools.js"></script>
+  <script src="js/share-tools.js"></script>
   <script src="js/name-wheel.js"></script>
   <script src="js/app.js"></script>
 </body>
