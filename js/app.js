@@ -2211,12 +2211,13 @@
   }
 
   // 5-Card Pastel Arena Showcase Strip
-  function openKahootHub(prefillPin = "") {
+  function openKahootHub(prefillPin = "", startAsHost = false) {
     showView("kahoot");
     const root = document.getElementById("kahoot-root");
     if (window.KahootEngine && root) {
       window.KahootEngine.open(root, {
         prefillPin,
+        startAsHost,
         showToast,
         onExit: () => {
           renderTilesGrid();
@@ -2410,6 +2411,30 @@
       refreshShareLinkAndQr();
     });
   }
+  const btnTeacherKahootHost = document.getElementById("btn-teacher-kahoot-host");
+  if (btnTeacherKahootHost) {
+    btnTeacherKahootHost.addEventListener("click", () => {
+      window.SoundFX.click();
+      teacherCfg.globalBank = els.globalSubjectSelect.value;
+      if (els.globalLessonSelect && !els.sgkLessonSection.classList.contains("hidden")) {
+        teacherCfg.globalLesson = els.globalLessonSelect.value || "all";
+      } else {
+        teacherCfg.globalLesson = "all";
+      }
+      saveTeacherConfig();
+      closeTeacherModal();
+      openKahootHub("", true);
+    });
+  }
+
+  const btnLhKahootBuilder = document.getElementById("btn-lh-kahoot-builder");
+  if (btnLhKahootBuilder) {
+    btnLhKahootBuilder.addEventListener("click", () => {
+      window.SoundFX.click();
+      openKahootHub("", true);
+    });
+  }
+
   if (btnTeacherShare) {
     btnTeacherShare.addEventListener("click", () => {
       window.SoundFX.click();
