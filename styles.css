@@ -3751,3 +3751,162 @@ body[data-theme="dark"] .site-footer {
   transform: scale(1.06);
   box-shadow: 0 5px 14px rgba(99, 102, 241, 0.42);
 }
+
+
+/* ==================== SHARE LINK & QR CODE UI ==================== */
+.share-top-pill {
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.share-top-pill:hover {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+}
+
+.tile-share-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.88);
+  color: #4f46e5;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  opacity: 0.72;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.arena-card:hover .tile-share-btn,
+.game-tile:hover .tile-share-btn,
+.tile-share-btn:hover {
+  opacity: 1;
+  transform: scale(1.12);
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.25);
+}
+
+.btn-share-inline {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.hud-share-btn {
+  cursor: pointer;
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+}
+
+.hud-share-btn:hover {
+  background: #dbeafe;
+}
+
+.share-controls-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+}
+
+.share-bank-pill {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #eef2ff;
+  border: 1.5px solid #c7d2fe;
+  color: #3730a3;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.share-qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f5f3ff 100%);
+  border: 1.5px solid #e2e8f0;
+  text-align: center;
+}
+
+.share-qr-frame {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  border: 2px solid #e2e8f0;
+}
+
+.share-qr-frame img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  object-fit: contain;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.share-modal-box.projector-mode {
+  max-width: 780px;
+}
+
+.share-modal-box.projector-mode .share-qr-frame img {
+  width: 360px;
+  height: 360px;
+}
+
+.share-qr-caption {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.share-qr-warn {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+
+.share-link-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-link-row .teacher-input {
+  flex: 1;
+  font-size: 13px;
+  background: #f8fafc;
+}
+
+.share-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .share-controls-grid {
+    grid-template-columns: 1fr;
+  }
+  .share-link-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
