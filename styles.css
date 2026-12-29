@@ -3910,3 +3910,232 @@ body[data-theme="dark"] .site-footer {
     align-items: stretch;
   }
 }
+
+
+/* ==================== TIN HOC EXCLUSIVE MINI-GAMES (TYPING & BINARY) ==================== */
+.tin-mini-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tin-pack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tin-pack-btn {
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tin-pack-btn.active {
+  background: var(--purple-btn);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.28);
+}
+
+.typing-stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tstat-chip {
+  background: #eef2ff;
+  border: 1.5px solid #c7d2fe;
+  color: #3730a3;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.typing-display {
+  background: #0f172a;
+  color: #94a3b8;
+  border-radius: 18px;
+  padding: 22px 24px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  text-align: center;
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.35);
+  word-break: break-word;
+}
+
+.ty-ch.ty-ok {
+  color: #4ade80;
+}
+
+.ty-ch.ty-err {
+  color: #ffffff;
+  background: #ef4444;
+  border-radius: 4px;
+}
+
+.ty-ch.ty-cur {
+  color: #ffffff;
+  background: #6366f1;
+  border-radius: 4px;
+  padding: 0 1px;
+}
+
+.typing-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2.5px solid #6366f1;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.typing-tip {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Binary Lightbulb Switches */
+.bin-target-banner {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #fcd34d;
+  border-radius: 18px;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.bin-target-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.bin-target-num {
+  font-size: 46px;
+  font-weight: 900;
+  color: #b45309;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.bin-switches-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.bin-switch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px;
+  border-radius: 16px;
+  border: 2.5px solid #cbd5e1;
+  background: #f8fafc;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+}
+
+.bin-switch-card:hover {
+  transform: translateY(-3px);
+  border-color: #f59e0b;
+}
+
+.bin-switch-card.on {
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+  border-color: #d97706;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+}
+
+.bin-weight {
+  font-size: 14px;
+  font-weight: 900;
+  color: #475569;
+}
+
+.bin-switch-card.on .bin-weight {
+  color: #92400e;
+}
+
+.bin-bulb {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.bin-bit-val {
+  font-size: 18px;
+  font-weight: 900;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.bin-switch-card.on .bin-bit-val {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.bin-readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.bin-code {
+  font-family: "Consolas", monospace;
+  font-size: 18px;
+  color: #4f46e5;
+}
+
+.bin-sum.match {
+  color: #16a34a;
+}
+
+.bin-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .typing-display {
+    font-size: 17px;
+    padding: 16px;
+  }
+  .bin-switches-grid {
+    gap: 6px;
+  }
+  .bin-bulb {
+    font-size: 22px;
+  }
+}
