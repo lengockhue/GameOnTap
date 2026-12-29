@@ -349,6 +349,7 @@
 
   function showView(name) {
     stopTimer();
+    if (window.TinMiniGames) window.TinMiniGames.stopAll();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -646,6 +647,67 @@
       if (cfgN >= 999) return mcqPool.length;
       return cfgN > 0 ? Math.min(cfgN, mcqPool.length) : Math.min(defaultN, mcqPool.length);
     };
+
+    if (mode === "typing" || mode === "binary") {
+      showView("play");
+      els.playGameBadge.textContent =
+        mode === "typing" ? "⌨️ Gõ Phím 10 Ngón (WPM)" : "💡 Công Tắc Nhị Phân (0–1)";
+      els.playModeBadge.textContent = "Thực hành Tin học";
+
+      const hooks = {
+        updateHud({ scoreText, streak, progressCurrent, progressTotal }) {
+          els.hudScoreVal.textContent = scoreText;
+          els.hudStreakVal.textContent = String(streak || 0);
+          els.progressLabel.textContent = `Lượt ${progressCurrent} / ${progressTotal}`;
+          const pct = Math.round(((progressCurrent - 1) / Math.max(1, progressTotal)) * 100);
+          els.progressPercent.textContent = `${pct}%`;
+          els.progressFill.style.width = `${pct}%`;
+        },
+        onFinish(res) {
+          window.SoundFX.victory();
+          window.ConfettiFX.celebrate();
+          els.progressFill.style.width = "100%";
+          els.progressPercent.textContent = "100%";
+          els.resultCard.innerHTML = `
+            <div class="result-trophy">🏆</div>
+            <h2 class="result-title">${escapeHtml(res.headline)}</h2>
+            <p class="result-sub">${escapeHtml(res.title)} • ${escapeHtml(res.sub)}</p>
+            <div class="result-stats">
+              <div class="result-stat-box">
+                <div class="result-stat-val">${res.score} ${res.scoreUnit}</div>
+                <div class="result-stat-label">Thành tích đạt được</div>
+              </div>
+              <div class="result-stat-box">
+                <div class="result-stat-val">${res.correct} / ${res.total}</div>
+                <div class="result-stat-label">Hoàn thành xuất sắc</div>
+              </div>
+              <div class="result-stat-box">
+                <div class="result-stat-val">${res.extraValue}</div>
+                <div class="result-stat-label">${escapeHtml(res.extraLabel)}</div>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn-cta-3d" id="btn-replay">🔄 Chơi lại lượt này</button>
+              <button type="button" class="btn-outline" id="btn-result-home">🏠 Về trang chủ</button>
+            </div>
+          `;
+          document.getElementById("btn-replay").addEventListener("click", () => {
+            window.SoundFX.click();
+            startArcade(mode);
+          });
+          document.getElementById("btn-result-home").addEventListener("click", () => {
+            window.SoundFX.click();
+            renderTilesGrid();
+            showView("home");
+          });
+          showView("result");
+        },
+      };
+
+      if (mode === "typing") window.TinMiniGames.startTyping(els.playStage, hooks);
+      else window.TinMiniGames.startBinary(els.playStage, hooks);
+      return;
+    }
 
     if (mode === "kahoot") {
       state.queue = mcqPool.slice(0, limitFor(8));
@@ -2103,6 +2165,8 @@
       `<option value="arcade|wheel">🎡 Vòng Quay May Mắn Câu Hỏi</option>`,
       `<option value="arcade|match-all">🧩 Kéo Thả Nối Ý</option>`,
       `<option value="arcade|flashcard">🃏 Thẻ Lật Ghi Nhớ (Flashcard)</option>`,
+      `<option value="arcade|typing">⌨️ Gõ Phím 10 Ngón (WPM)</option>`,
+      `<option value="arcade|binary">💡 Công Tắc Nhị Phân (0–1)</option>`,
       `</optgroup>`,
       `<optgroup label="📚 Các Đấu trường môn học">`,
       `<option value="intro|gdcd9">⚖️ Đấu Trường GDCD 9</option>`,
