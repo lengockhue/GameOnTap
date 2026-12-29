@@ -122,6 +122,7 @@
     nameWheel: document.getElementById("view-name-wheel"),
     live: document.getElementById("view-live"),
     kahoot: document.getElementById("view-kahoot"),
+    quizizz: document.getElementById("view-quizizz"),
   };
 
   const els = {
@@ -354,6 +355,7 @@
     if (window.TinMiniGames) window.TinMiniGames.stopAll();
     if (name !== "live" && window.LiveClassroom) window.LiveClassroom.cleanupSubscriptions();
     if (name !== "kahoot" && window.KahootEngine) window.KahootEngine.stop();
+    if (name !== "quizizz" && window.QuizizzEngine) window.QuizizzEngine.stop();
     Object.entries(views).forEach(([k, el]) => {
       el.classList.toggle("active", k === name);
     });
@@ -2246,12 +2248,46 @@
     });
   }
 
+  function openQuizizzHub(prefillPin = "", startAsHost = false) {
+    showView("quizizz");
+    const root = document.getElementById("quizizz-root");
+    if (window.QuizizzEngine && root) {
+      window.QuizizzEngine.open(root, {
+        prefillPin,
+        startAsHost,
+        showToast,
+        onExit: () => {
+          renderTilesGrid();
+          showView("home");
+        },
+        getQuestions: () => {
+          const eff = teacherCfg.globalBank || "all";
+          return {
+            title: getBankLabel(eff),
+            questions: getMcqPoolByBank(eff),
+          };
+        },
+      });
+    }
+  }
+
+  const btnQuizizzHome = document.getElementById("btn-quizizz-home");
+  if (btnQuizizzHome) {
+    btnQuizizzHome.addEventListener("click", () => {
+      window.SoundFX.click();
+      renderTilesGrid();
+      showView("home");
+    });
+  }
+
   document.querySelectorAll("[data-arena-mode]").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest(".tile-share-btn")) return;
       window.SoundFX.click();
       if (card.dataset.arenaMode === "kahoot") {
         openKahootHub("");
+      } else if (card.dataset.arenaMode === "quizizz") {
+        openQuizizzHub("");
       } else {
         startArcade(card.dataset.arenaMode);
       }
@@ -2281,8 +2317,9 @@
     if (!shareGameSelect) return;
     const opts = [
       `<option value="home|">🏠 Toàn bộ Trang chủ (áp dụng sẵn bộ đề GV)</option>`,
-      `<optgroup label="⚡ 5 Đấu trường nổi bật">`,
+      `<optgroup label="⚡ 6 Đấu trường nổi bật">`,
       `<option value="arcade|kahoot">⚡ Games Kahoot! (Trả lời nhanh)</option>`,
+      `<option value="arcade|quizizz">🟣 Games Quizizz (Tự tốc độ &amp; Power-ups)</option>`,
       `<option value="arcade|canva">🎨 Mini Canva (Sưu tầm Sticker)</option>`,
       `<option value="arcade|tug">💪 Arena Kéo Co (Chọn đội thi đấu)</option>`,
       `<option value="arcade|chuongvang">🔔 Chuông Vàng (Có 50/50)</option>`,
@@ -2411,6 +2448,22 @@
       refreshShareLinkAndQr();
     });
   }
+  const btnTeacherQuizizzHost = document.getElementById("btn-teacher-quizizz-host");
+  if (btnTeacherQuizizzHost) {
+    btnTeacherQuizizzHost.addEventListener("click", () => {
+      window.SoundFX.click();
+      teacherCfg.globalBank = els.globalSubjectSelect.value;
+      if (els.globalLessonSelect && !els.sgkLessonSection.classList.contains("hidden")) {
+        teacherCfg.globalLesson = els.globalLessonSelect.value || "all";
+      } else {
+        teacherCfg.globalLesson = "all";
+      }
+      saveTeacherConfig();
+      closeTeacherModal();
+      openQuizizzHub("", true);
+    });
+  }
+
   const btnTeacherKahootHost = document.getElementById("btn-teacher-kahoot-host");
   if (btnTeacherKahootHost) {
     btnTeacherKahootHost.addEventListener("click", () => {
@@ -2909,6 +2962,11 @@
     const kpinMatch = hash.match(/^#kpin=(\d{4,8})$/);
     if (kpinMatch) {
       openKahootHub(kpinMatch[1]);
+      return;
+    }
+    const qpinMatch = hash.match(/^#qpin=(\d{4,8})$/);
+    if (qpinMatch) {
+      openQuizizzHub(qpinMatch[1]);
       return;
     }
     const roomMatch = hash.match(/^#room=(\d{4,6})$/);
