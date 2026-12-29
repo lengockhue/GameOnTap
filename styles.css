@@ -5083,3 +5083,42 @@ body[data-theme="dark"] .site-footer {
 .kh-link-subtle:hover {
   text-decoration: underline;
 }
+
+
+/* ==================== ROLE-BASED ACCESS CONTROL (ADMIN / TEACHER / STUDENT) ==================== */
+body[data-role="student"] .role-teacher-only,
+body[data-role="student"] .role-admin-only,
+body[data-role="student"] .tile-share-btn,
+body[data-role="student"] .btn-share-inline,
+body[data-role="student"] .hud-share-btn {
+  display: none !important;
+}
+
+body[data-role="teacher"] .role-admin-only {
+  display: none !important;
+}
+
+.admin-top-pill {
+  background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+  border-color: #eab308;
+  color: #854d0e;
+  font-weight: 900;
+}
+
+.auth-top-pill.role-badge-admin {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.auth-top-pill.role-badge-teacher {
+  background: linear-gradient(135deg, #059669, #10b981);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.auth-top-pill.role-badge-student {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
