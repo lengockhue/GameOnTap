@@ -5606,3 +5606,414 @@ body[data-role="teacher"] .role-admin-only {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==================== 7-CARD ARENA STRIP + WAYGROUND WINTER THEME ==================== */
+.arena-strip {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+@media (max-width: 1320px) {
+  .arena-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .arena-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.arena-wayground {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.arena-wayground .arena-sub {
+  color: #1d4ed8;
+}
+
+.wayground-pill {
+  background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+  padding: 7px 11px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(23, 37, 84, 0.25);
+}
+
+.wayground-word {
+  font-size: 13px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #93c5fd 65%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Wayground Starry Winter Shell */
+.wg-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #25408f 0%, #172a64 48%, #0f1b44 100%);
+  color: #f8fafc;
+  box-shadow: 0 22px 50px rgba(15, 23, 66, 0.42);
+  border: 1.5px solid rgba(147, 197, 253, 0.24);
+  position: relative;
+}
+
+.wg-topbar {
+  background: rgba(9, 15, 36, 0.78);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+}
+
+.wg-avatar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(30, 58, 138, 0.55);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wg-av-main { font-size: 20px; }
+.wg-av-pet { font-size: 17px; }
+
+.wg-top-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wg-nav-btn {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wg-nav-btn:hover,
+.wg-nav-btn.active {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.wg-lights {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 24px 0;
+  opacity: 0.9;
+}
+
+.wg-lights span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.75);
+}
+
+.wg-lights span:nth-child(even) {
+  background: #fb7185;
+  box-shadow: 0 0 14px 4px rgba(251, 113, 133, 0.8);
+}
+
+.wg-center-stage {
+  padding: 28px 24px 42px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wg-wordmark {
+  font-size: clamp(34px, 5vw, 50px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #bae6fd 58%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(2, 132, 199, 0.45));
+}
+
+.wg-tagline {
+  margin: 0;
+  max-width: 560px;
+  font-size: 14.5px;
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+/* Snowy Wooden Join Box (Like wayground.com/join) */
+.wg-snow-box {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: linear-gradient(180deg, #172554 0%, #0f172a 100%);
+  border: 3px solid #1e3a8a;
+  border-radius: 18px;
+  padding: 24px 18px 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wg-snow-cap {
+  position: absolute;
+  top: -6px;
+  left: -3px;
+  right: -3px;
+  height: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+  border-radius: 16px 16px 50% 50% / 14px 14px 10px 10px;
+}
+
+.wg-join-row {
+  display: flex;
+  gap: 8px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 13px;
+}
+
+.wg-pin-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.wg-btn-join {
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.wg-mini-user-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 8px;
+}
+
+.wg-mini-user-row input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+}
+
+.wg-mini-user-row input::placeholder {
+  color: #93c5fd;
+}
+
+.wg-btn-peak {
+  border: none;
+  padding: 13px 26px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #3b82f6 55%, #6366f1 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+}
+
+.wg-btn-peak:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+/* Inner Panel (Shop, Dashboard, Peak Play) */
+.wg-inner-panel {
+  padding: 22px 24px 26px;
+}
+
+.wg-coin-badge {
+  background: rgba(250, 204, 21, 0.18);
+  border: 1.5px solid #facc15;
+  color: #fef08a;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.wg-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.wg-shop-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(147, 197, 253, 0.22);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wg-shop-card.equipped {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.14);
+}
+
+.wg-shop-ico { font-size: 40px; }
+.wg-shop-name { font-size: 14.5px; font-weight: 900; color: #ffffff; }
+.wg-shop-type { font-size: 11.5px; color: #93c5fd; font-weight: 700; }
+
+.wg-shop-btn {
+  margin-top: 6px;
+  width: 100%;
+  border: none;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.wg-shop-btn.is-own { background: #059669; }
+.wg-shop-btn.is-eq { background: #eab308; color: #422006; }
+
+.wg-dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.wg-dstat {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+
+.wg-dstat-val { font-size: 24px; font-weight: 900; color: #fde047; }
+.wg-dstat-lbl { font-size: 12.5px; color: #cbd5e1; font-weight: 700; margin-top: 4px; }
+
+.wg-hist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wg-hist-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Mountain Climb Bar */
+.wg-mountain-bar {
+  margin-bottom: 14px;
+}
+
+.wg-m-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #bae6fd;
+  margin-bottom: 6px;
+}
+
+.wg-m-track {
+  position: relative;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.wg-m-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+  transition: width 0.4s ease;
+}
+
+.wg-m-climber {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  transition: left 0.4s ease;
+}
+
+.wg-q-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wg-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 15px;
+  border: 2px solid rgba(147, 197, 253, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wg-opt-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
