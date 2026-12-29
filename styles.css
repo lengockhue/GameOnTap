@@ -4139,3 +4139,338 @@ body[data-theme="dark"] .site-footer {
     font-size: 22px;
   }
 }
+
+
+/* ==================== LIVE CLASSROOM & SUPABASE GRADEBOOK ==================== */
+.live-top-pill {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffedd5 100%);
+  border-color: #fda4af;
+  color: #be123c;
+  font-weight: 900;
+}
+
+.live-top-pill:hover {
+  border-color: #f43f5e;
+  background: linear-gradient(135deg, #ffe4e6 0%, #fed7aa 100%);
+}
+
+.live-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.live-tab {
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.live-tab.active {
+  background: linear-gradient(90deg, #e11d48 0%, #7c3aed 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+.live-form-box {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.live-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.lj-pin-input {
+  font-size: 22px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.2em;
+  color: #4f46e5;
+}
+
+.lj-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lj-team-btn {
+  padding: 12px;
+  border-radius: 13px;
+  border: 2.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.lj-team-btn.blue.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.lj-team-btn.red.active {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* Live Host Projector */
+.live-pin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+  color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.live-pin-tag {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fde047;
+  letter-spacing: 0.04em;
+}
+
+.live-pin-code {
+  font-size: clamp(44px, 7vw, 66px);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 4px 0;
+}
+
+.live-pin-sub {
+  font-size: 14px;
+  color: #c7d2fe;
+}
+
+.live-pin-qr {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 10px;
+  border-radius: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.live-pin-qr img {
+  width: 140px;
+  height: 140px;
+  display: block;
+}
+
+.live-host-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.live-status-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.live-status-pill.status-waiting { background: #fef3c7; color: #b45309; }
+.live-status-pill.status-playing { background: #dcfce7; color: #15803d; }
+.live-status-pill.status-finished { background: #e2e8f0; color: #334155; }
+
+.live-count-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 13.5px;
+  font-weight: 900;
+}
+
+.live-tug-arena {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.live-tug-scores {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.lt-blue { color: #1d4ed8; }
+.lt-red { color: #dc2626; }
+
+.live-leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  font-size: 14.5px;
+}
+
+.live-lb-row.top3 {
+  background: linear-gradient(90deg, #fefce8 0%, #f5f3ff 100%);
+  border-color: #fde047;
+}
+
+.live-lb-left,
+.live-lb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.live-lb-rank {
+  font-size: 18px;
+  font-weight: 900;
+  min-width: 28px;
+}
+
+.live-lb-cls {
+  font-size: 12px;
+  font-weight: 800;
+  background: #e2e8f0;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.lt-chip {
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.lt-chip.blue { background: #dbeafe; color: #1d4ed8; }
+.lt-chip.red { background: #fee2e2; color: #b91c1c; }
+
+.live-lb-prog {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.live-lb-score {
+  font-size: 16px;
+  color: #4f46e5;
+  font-weight: 900;
+}
+
+/* Gradebook Table */
+.gb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gb-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gb-table-wrap {
+  overflow-x: auto;
+}
+
+.gb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.gb-table th,
+.gb-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gb-table th {
+  background: #eef2ff;
+  color: #3730a3;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.gb-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* Submit Score Box on Result Screen */
+.result-submit-cloud {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1.5px solid #86efac;
+  text-align: left;
+}
+
+.result-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.result-submit-row .teacher-input {
+  flex: 1;
+  min-width: 130px;
+}
+
+@media (max-width: 640px) {
+  .live-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
