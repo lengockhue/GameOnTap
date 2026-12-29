@@ -1269,6 +1269,24 @@ window.HOMEPAGE_TILES = [
     desc: "Lật thẻ 2 mặt để tự ôn nhanh định nghĩa, công thức trọng tâm và đánh dấu các kiến thức đã thuộc.",
     action: { type: "arcade", mode: "flashcard" },
   },
+  {
+    id: "tile-typing",
+    category: "Ôn tập môn học",
+    title: "Gõ Phím 10 Ngón (WPM)",
+    icon: "⌨️",
+    iconBg: "linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)",
+    desc: "Luyện gõ phím tốc độ cao, đo WPM & độ chính xác theo chủ đề Cơ bản, Tin THCS và Lập trình Python/HTML!",
+    action: { type: "arcade", mode: "typing" },
+  },
+  {
+    id: "tile-binary",
+    category: "Ôn tập môn học",
+    title: "Công Tắc Nhị Phân (0–1)",
+    icon: "💡",
+    iconBg: "linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)",
+    desc: "Bật/tắt các bóng đèn trọng số 128–64–32–16–8–4–2–1 để giải mã số nhị phân siêu trực quan (Tin 6 & Tin 10).",
+    action: { type: "arcade", mode: "binary" },
+  },
 ];
 
 /* =========================================================
